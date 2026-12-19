@@ -89,17 +89,26 @@ def get_customer(customer_id: str) -> dict[str, Any] | None:
 
 def search_offers(customer_id: str, category: str | None = None, area: str | None = None,
                   day: str | None = None, max_bill: int | None = None,
-                  keyword: str | None = None, limit: int = 3) -> list[dict[str, Any]]:
-    """Filter in code: tier eligibility + day + category + budget. Returns <= limit offers."""
+                  keyword: str | None = None, limit: int = 3, city: str | None = None) -> list[dict[str, Any]]:
+    """Filter in code: city + tier eligibility + day + category + budget. Returns <= limit offers."""
     c = get_customer(customer_id)
     if c is None:
         return []
+    want_city = (city or c["city"]).lower()
+    local = _search(c, category, area, day, max_bill, keyword, limit, want_city)
+    return local or _search(c, category, area, day, max_bill, keyword, limit, None)
+
+
+def _search(c: dict[str, Any], category: str | None, area: str | None, day: str | None,
+            max_bill: int | None, keyword: str | None, limit: int, city: str | None) -> list[dict[str, Any]]:
     rank = TIERS.index(c["tier"])
     day = (day or DAYS[date.today().weekday()]).lower()[:3]
     out = []
     for o in OFFERS:
         m = MERCHANT_BY_ID[o["merchant_id"]]
         if TIERS.index(o["tier"]) > rank:
+            continue
+        if city and m["city"].lower() != city:
             continue
         if day not in o["days"]:
             continue

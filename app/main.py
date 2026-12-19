@@ -21,6 +21,9 @@ ALLOWED_IMAGES = {"image/jpeg", "image/png", "image/webp", "image/heic", "image/
 
 app = FastAPI(title="Liv Copilot")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+SAMPLES = STATIC.parent / "samples"
+SAMPLES.mkdir(exist_ok=True)  # demo bills from scripts/make_sample_bills.py
+app.mount("/samples", StaticFiles(directory=SAMPLES), name="samples")
 
 # in-memory conversations: session_id -> (customer_id, history)
 SESSIONS: dict[str, tuple[str, list]] = {}
@@ -149,5 +152,5 @@ async def chat(customer_id: str = Form(...), message: str = Form(""),
     except agent.AIBusy:
         raise HTTPException(503, "The AI is very busy right now. Please try again in a few seconds.") from None
     SESSIONS[session_id] = (customer_id, _trim(history))
-    return {"session_id": session_id, "reply": reply, "trace": trace,
+    return {"session_id": session_id, "reply": reply, "trace": trace, "model": agent._preferred,
             "customer": store.get_customer(customer_id)}

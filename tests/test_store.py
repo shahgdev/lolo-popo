@@ -57,3 +57,22 @@ def test_search_respects_tier_and_day():
 
 def test_search_returns_at_most_three():
     assert len(store.search_offers("c01")) <= 3
+
+
+def test_offers_stay_in_member_city():
+    lahore = store.get_customer("c01")["city"]
+    for day in store.DAYS:
+        for o in store.search_offers("c01", day=day, limit=50):
+            assert o["city"] == lahore
+
+
+def test_bill_pipeline_rewards_once_in_code(monkeypatch):
+    from app import agent
+    from datetime import date, timedelta
+    bill = {"readable": True, "merchant_name": "Butt Karahi", "date": (date.today() - timedelta(days=1)).isoformat(),
+            "total": 4000.0, "bill_number": "T-1", "currency": "PKR"}
+    monkeypatch.setattr(agent, "read_bill", lambda image, mime: bill)
+    first = agent.process_bill("c01", b"x", "image/png", [])
+    assert first["status"] == "rewarded" and first["points_added"] == 300
+    second = agent.process_bill("c01", b"x", "image/png", [])
+    assert second["status"] == "rejected" and "already been claimed" in second["reasons"][0]

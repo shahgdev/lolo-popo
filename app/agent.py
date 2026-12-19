@@ -6,7 +6,6 @@ import os
 from datetime import date
 from typing import Any
 
-import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -29,9 +28,10 @@ Rules:
 - Keep replies to 3-4 short lines. Prices in PKR.
 - Every number you state (points, totals, savings, prices) MUST come from a tool result. Never calculate or guess.
 - Recommend at most 3 offers, always via search_offers.
-- When the user sends a bill photo, the bill has already been read for you (see BILL_READ). Call validate_bill, and if valid call give_reward with the same values, then suggest up to 3 offers at or near that merchant's category with search_offers.
-- If the bill was unreadable, ask for a clearer photo. Never invent a total.
-- If validation fails, explain the reason kindly in one line.
+- When the user sends a bill photo, it has ALREADY been read, validated and rewarded by code: see BILL_RESULT.
+  Never re-judge it and never claim points yourself. Report BILL_RESULT exactly: if rewarded, state the points and
+  new balance, then suggest up to 3 offers with search_offers. If rejected, give the reasons kindly in one line.
+  If unreadable, ask for a clearer, flatter photo. Never invent a total.
 - When the user reveals a preference (cuisine, budget, occasion), call save_interest with a short tag.
 Today is {today} ({weekday}). The current customer id is {customer_id}."""
 
@@ -86,7 +86,7 @@ def generate(**kwargs: Any) -> types.GenerateContentResponse:
                 last = e
                 continue
             raise
-        except (httpx.TimeoutException, httpx.TransportError) as e:
+        except Exception as e:  # noqa: BLE001 - network/DNS/timeout errors (the SDK's HTTP library varies by version)
             last = e
             continue
     raise AIBusy(f"all Gemini models busy or unreachable: {last}")
@@ -121,16 +121,11 @@ TOOLS = types.Tool(function_declarations=[
     _fn("get_customer", "Get the current customer's profile: name, tier, city, area, interests, points.", {}, []),
     _fn("search_offers", "Find up to 3 offers the customer is eligible for (tier and day are enforced in code).",
         {"category": {"type": "string", "enum": ["restaurant", "cafe", "salon", "retail", "fitness"]},
+         "city": {"type": "string", "description": "defaults to the customer's city"},
          "area": S, "day": {"type": "string", "description": "mon..sun; defaults to today"},
          "max_bill": {"type": "integer", "description": "budget in PKR"},
          "keyword": {"type": "string", "description": "e.g. sushi, coffee, haircut"}}, []),
     _fn("get_savings", "The customer's savings, spend and redemptions in the last 90 days.", {}, []),
-    _fn("validate_bill", "Check a bill against partner, date, minimum and duplicate rules.",
-        {"merchant_name": S, "bill_date": S, "total": N, "bill_number": S},
-        ["merchant_name", "bill_date", "total", "bill_number"]),
-    _fn("give_reward", "Credit cashback points for a VALID bill. Re-validates internally.",
-        {"merchant_name": S, "bill_date": S, "total": N, "bill_number": S},
-        ["merchant_name", "bill_date", "total", "bill_number"]),
     _fn("save_interest", "Remember a preference the customer revealed, as a short tag.", {"tag": S}, ["tag"]),
 ])
 
@@ -140,16 +135,34 @@ def run_tool(name: str, args: dict[str, Any], customer_id: str) -> Any:
         return store.get_customer(customer_id)
     if name == "search_offers":
         return store.search_offers(customer_id, **{k: v for k, v in args.items()
-                                                   if k in {"category", "area", "day", "max_bill", "keyword"}})
+                                                   if k in {"category", "city", "area", "day", "max_bill", "keyword"}})
     if name == "get_savings":
         return store.get_savings(customer_id)
-    if name == "validate_bill":
-        return store.validate_bill(**args)
-    if name == "give_reward":
-        return store.give_reward(customer_id, **args)
     if name == "save_interest":
         return store.save_interest(customer_id, args.get("tag", ""))
     return {"error": f"unknown tool {name}"}
+
+
+# ---------- bill pipeline (deterministic: the model never awards points) ----------
+
+def process_bill(customer_id: str, image: bytes, mime_type: str | None, trace: list[dict]) -> dict[str, Any]:
+    bill = read_bill(image, mime_type or "image/jpeg")
+    trace.append({"tool": "read_bill", "args": {}, "result": bill})
+    if not bill["readable"]:
+        return {"status": "unreadable"}
+    args = {"merchant_name": bill["merchant_name"], "bill_date": bill["date"],
+            "total": bill["total"], "bill_number": bill["bill_number"]}
+    check = store.validate_bill(**args)
+    trace.append({"tool": "validate_bill", "args": args, "result": check})
+    if not check["valid"]:
+        return {"status": "rejected", "reasons": check["reasons"], "bill": args}
+    reward = store.give_reward(customer_id, **args)
+    trace.append({"tool": "give_reward", "args": args, "result": reward})
+    if not reward["ok"]:
+        return {"status": "rejected", "reasons": reward["reasons"], "bill": args}
+    return {"status": "rewarded", "points_added": reward["points_added"], "new_balance": reward["new_balance"],
+            "merchant": reward["merchant"], "category": store.find_merchant(args["merchant_name"])["category"],
+            "total_pkr": args["total"]}
 
 
 # ---------- chat loop ----------
@@ -160,9 +173,7 @@ def chat(customer_id: str, history: list[types.Content], message: str,
     trace: list[dict] = []
     text = message or ""
     if image:
-        bill = read_bill(image, mime_type or "image/jpeg")
-        trace.append({"tool": "read_bill", "args": {}, "result": bill})
-        text = f"{text}\n\nBILL_READ: {json.dumps(bill)}".strip()
+        text = f"{text}\n\nBILL_RESULT: {json.dumps(process_bill(customer_id, image, mime_type, trace))}".strip()
 
     history = [*history, types.Content(role="user", parts=[types.Part.from_text(text=text)])]
     today = date.today()

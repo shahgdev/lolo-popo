@@ -11,7 +11,7 @@ See [PLAN.md](PLAN.md) for the full product, architecture and demo plan.
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\pip install -r requirements.txt   # slow network? `uv pip install -r requirements.txt` is much faster
 copy .env.example .env        # then paste your GEMINI_API_KEY into .env
 python scripts/seed_data.py   # regenerates data/*.json (seeded, reproducible)
 .\.venv\Scripts\uvicorn app.main:app --reload

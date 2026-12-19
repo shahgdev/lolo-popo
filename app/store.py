@@ -35,11 +35,40 @@ def _save_runtime(name: str, value: Any) -> None:
     (RUNTIME / f"{name}.json").write_text(json.dumps(value, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-MERCHANTS = _load("merchants")
-OFFERS = _load("offers")
-CUSTOMERS = _load("customers")
-REDEMPTIONS = _load("redemptions")
-MERCHANT_BY_ID = {m["id"]: m for m in MERCHANTS}
+CATEGORIES = ["restaurant", "cafe", "salon", "retail", "fitness"]
+OFFER_TYPES = ["bogo", "percent_off", "free_item"]
+CITIES = ["Lahore", "Karachi", "Islamabad"]
+TABLES = ("merchants", "offers", "customers")
+
+# Live tables. Seed files in data/ are never modified; edits are saved to data/runtime/db/.
+MERCHANTS: list[dict[str, Any]] = []
+OFFERS: list[dict[str, Any]] = []
+CUSTOMERS: list[dict[str, Any]] = []
+REDEMPTIONS: list[dict[str, Any]] = _load("redemptions")
+MERCHANT_BY_ID: dict[str, dict[str, Any]] = {}
+
+
+def _table(name: str) -> list[dict[str, Any]]:
+    return {"merchants": MERCHANTS, "offers": OFFERS, "customers": CUSTOMERS}[name]
+
+
+def reload(from_seed: bool = False) -> None:
+    """(Re)load live tables in place, from saved edits if any, else from the seed files."""
+    for name in TABLES:
+        saved = RUNTIME / "db" / f"{name}.json"
+        rows = _load(name) if from_seed or not saved.exists() else json.loads(saved.read_text(encoding="utf-8"))
+        _table(name)[:] = rows
+    MERCHANT_BY_ID.clear()
+    MERCHANT_BY_ID.update({m["id"]: m for m in MERCHANTS})
+
+
+def _persist(name: str) -> None:
+    (RUNTIME / "db").mkdir(parents=True, exist_ok=True)
+    (RUNTIME / "db" / f"{name}.json").write_text(
+        json.dumps(_table(name), indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+reload()
 
 
 # ---------- customers ----------
@@ -208,3 +237,143 @@ def save_interest(customer_id: str, tag: str) -> dict[str, Any]:
                      "at": datetime.now().isoformat(timespec="seconds")})
         _save_runtime("interests", rows)
     return {"ok": True}
+
+
+# ---------- admin: create / update / delete ----------
+
+class ValidationError(ValueError):
+    """Bad input from the admin UI; message is shown to the user."""
+
+
+PREFIX = {"merchants": "m", "offers": "o", "customers": "c"}
+
+
+def _next_id(name: str) -> str:
+    nums = [int(r["id"][1:]) for r in _table(name) if r["id"][1:].isdigit()]
+    return f"{PREFIX[name]}{(max(nums) + 1 if nums else 1):02d}"
+
+
+def _clean(name: str, data: dict[str, Any], current: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Validate and normalise one row for a table. Raises ValidationError."""
+    row = {**(current or {}), **{k: v for k, v in data.items() if k != "id"}}
+
+    def need(field: str) -> Any:
+        v = row.get(field)
+        if v is None or (isinstance(v, str) and not v.strip()):
+            raise ValidationError(f"{field.replace('_', ' ')} is required")
+        return v.strip() if isinstance(v, str) else v
+
+    def number(field: str, lo: int, hi: int) -> int:
+        try:
+            v = int(float(row.get(field, 0)))
+        except (TypeError, ValueError):
+            raise ValidationError(f"{field.replace('_', ' ')} must be a number") from None
+        if not lo <= v <= hi:
+            raise ValidationError(f"{field.replace('_', ' ')} must be between {lo:,} and {hi:,}")
+        return v
+
+    def one_of(field: str, options: list[str]) -> str:
+        v = str(need(field)).lower()
+        if v not in [o.lower() for o in options]:
+            raise ValidationError(f"{field} must be one of: {', '.join(options)}")
+        return next(o for o in options if o.lower() == v)
+
+    if name == "customers":
+        tags = row.get("interests") or []
+        if isinstance(tags, str):
+            tags = [t.strip().lower() for t in tags.split(",") if t.strip()]
+        return {"name": need("name")[:60], "tier": one_of("tier", TIERS), "city": one_of("city", CITIES),
+                "area": need("area")[:40], "interests": tags[:8], "points": number("points", 0, 10_000_000)}
+    if name == "merchants":
+        return {"name": need("name")[:60], "category": one_of("category", CATEGORIES),
+                "city": one_of("city", CITIES), "area": need("area")[:40],
+                "min_bill": number("min_bill", 0, 1_000_000)}
+    # offers
+    merchant_id = need("merchant_id")
+    if merchant_id not in MERCHANT_BY_ID:
+        raise ValidationError("pick an existing merchant")
+    otype = one_of("type", OFFER_TYPES)
+    days = row.get("days") or DAYS
+    if isinstance(days, str):
+        days = [d.strip()[:3].lower() for d in days.split(",") if d.strip()]
+    days = [d for d in DAYS if d in days]
+    if not days:
+        raise ValidationError("pick at least one valid day")
+    value = number("value", 0, 50) if otype == "percent_off" else (50 if otype == "bogo" else 0)
+    return {"merchant_id": merchant_id, "title": need("title")[:80], "type": otype, "value": value,
+            "tier": one_of("tier", TIERS), "days": days, "typical_bill": number("typical_bill", 0, 1_000_000)}
+
+
+def list_rows(name: str) -> list[dict[str, Any]]:
+    if name == "customers":
+        return [get_customer(c["id"]) for c in CUSTOMERS]
+    if name == "offers":
+        return [{**o, "merchant": MERCHANT_BY_ID.get(o["merchant_id"], {}).get("name", "?")} for o in OFFERS]
+    return list(MERCHANTS)
+
+
+def create_row(name: str, data: dict[str, Any]) -> dict[str, Any]:
+    with _lock:
+        row = {"id": _next_id(name), **_clean(name, data)}
+        _table(name).append(row)
+        if name == "merchants":
+            MERCHANT_BY_ID[row["id"]] = row
+        _persist(name)
+        return row
+
+
+def update_row(name: str, row_id: str, data: dict[str, Any]) -> dict[str, Any]:
+    with _lock:
+        rows = _table(name)
+        idx = next((i for i, r in enumerate(rows) if r["id"] == row_id), None)
+        if idx is None:
+            raise KeyError(row_id)
+        current = rows[idx]
+        if name == "customers":  # the stored base excludes points earned from bills
+            earned = get_customer(row_id)["points"] - current["points"]
+            if "points" in data:
+                data = {**data, "points": int(float(data["points"])) - earned}
+        rows[idx] = {"id": row_id, **_clean(name, data, current)}
+        if name == "merchants":
+            MERCHANT_BY_ID[row_id] = rows[idx]
+        _persist(name)
+        return rows[idx]
+
+
+def delete_row(name: str, row_id: str) -> None:
+    with _lock:
+        rows = _table(name)
+        if not any(r["id"] == row_id for r in rows):
+            raise KeyError(row_id)
+        if name == "merchants" and any(o["merchant_id"] == row_id for o in OFFERS):
+            raise ValidationError("delete or move this merchant's offers first")
+        rows[:] = [r for r in rows if r["id"] != row_id]
+        if name == "merchants":
+            MERCHANT_BY_ID.pop(row_id, None)
+        _persist(name)
+
+
+def reward_log(limit: int = 100) -> list[dict[str, Any]]:
+    names = {c["id"]: c["name"] for c in CUSTOMERS}
+    rows = _load_runtime("ledger", [])[-limit:][::-1]
+    return [{**r, "customer": names.get(r["customer_id"], r["customer_id"]),
+             "merchant": MERCHANT_BY_ID.get(r["merchant_id"], {}).get("name", r["merchant_id"])} for r in rows]
+
+
+def dashboard() -> dict[str, Any]:
+    ledger = _load_runtime("ledger", [])
+    by_merchant: dict[str, int] = {}
+    for r in REDEMPTIONS:
+        by_merchant[r["merchant_id"]] = by_merchant.get(r["merchant_id"], 0) + 1
+    top = sorted(by_merchant.items(), key=lambda kv: -kv[1])[:5]
+    interests: dict[str, int] = {}
+    for i in _load_runtime("interests", []):
+        interests[i["tag"]] = interests.get(i["tag"], 0) + 1
+    return {
+        "customers": len(CUSTOMERS), "merchants": len(MERCHANTS), "offers": len(OFFERS),
+        "tiers": {t: sum(1 for c in CUSTOMERS if c["tier"] == t) for t in TIERS},
+        "redemptions_90d": len(REDEMPTIONS), "saved_pkr_90d": sum(r["saved"] for r in REDEMPTIONS),
+        "bills_scanned": len(ledger), "points_awarded": sum(r["points"] for r in ledger),
+        "top_merchants": [{"name": MERCHANT_BY_ID.get(m, {}).get("name", m), "redemptions": n} for m, n in top],
+        "demand_signals": sorted(({"tag": k, "count": v} for k, v in interests.items()), key=lambda x: -x["count"])[:8],
+    }

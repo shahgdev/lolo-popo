@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile  # noqa: E402
+from fastapi import Body, FastAPI, File, Form, HTTPException, Response, UploadFile  # noqa: E402
 from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
@@ -44,12 +44,82 @@ def index() -> FileResponse:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True, "model": agent.MODEL, "key_set": bool(os.getenv("GEMINI_API_KEY"))}
+    return {"ok": True, "model": agent.MODEL, "using": agent._preferred,
+            "fallbacks": agent.FALLBACKS, "key_set": bool(os.getenv("GEMINI_API_KEY"))}
 
 
 @app.get("/api/customers")
 def customers() -> list[dict]:
-    return [store.get_customer(c["id"]) for c in store.CUSTOMERS[:12]]
+    return store.list_rows("customers")
+
+
+@app.get("/api/meta")
+def meta() -> dict:
+    return {"tiers": store.TIERS, "categories": store.CATEGORIES, "offer_types": store.OFFER_TYPES,
+            "cities": store.CITIES, "days": store.DAYS,
+            "merchants": [{"id": m["id"], "name": m["name"]} for m in store.MERCHANTS]}
+
+
+@app.get("/api/dashboard")
+def dashboard() -> dict:
+    return store.dashboard()
+
+
+@app.get("/api/rewards")
+def rewards() -> list[dict]:
+    return store.reward_log()
+
+
+def _table_or_404(table: str) -> str:
+    if table not in store.TABLES:
+        raise HTTPException(404, "unknown table")
+    return table
+
+
+@app.get("/api/admin/{table}")
+def list_rows(table: str) -> list[dict]:
+    return store.list_rows(_table_or_404(table))
+
+
+@app.post("/api/admin/{table}", status_code=201)
+def create_row(table: str, data: dict = Body(...)) -> dict:
+    try:
+        return store.create_row(_table_or_404(table), data)
+    except store.ValidationError as e:
+        raise HTTPException(422, str(e)) from None
+
+
+@app.put("/api/admin/{table}/{row_id}")
+def update_row(table: str, row_id: str, data: dict = Body(...)) -> dict:
+    try:
+        return store.update_row(_table_or_404(table), row_id, data)
+    except store.ValidationError as e:
+        raise HTTPException(422, str(e)) from None
+    except KeyError:
+        raise HTTPException(404, "not found") from None
+
+
+@app.delete("/api/admin/{table}/{row_id}", status_code=204)
+def delete_row(table: str, row_id: str) -> Response:
+    try:
+        store.delete_row(_table_or_404(table), row_id)
+    except store.ValidationError as e:
+        raise HTTPException(409, str(e)) from None
+    except KeyError:
+        raise HTTPException(404, "not found") from None
+    for sid in [s for s, (cid, _) in SESSIONS.items() if cid == row_id]:
+        SESSIONS.pop(sid, None)
+    return Response(status_code=204)
+
+
+@app.post("/api/reset", status_code=204)
+def reset() -> Response:
+    """Demo helper: restore seed data and clear points, bills and interests."""
+    import shutil
+    shutil.rmtree(store.RUNTIME, ignore_errors=True)
+    store.reload(from_seed=True)
+    SESSIONS.clear()
+    return Response(status_code=204)
 
 
 @app.post("/api/chat")
@@ -76,6 +146,8 @@ async def chat(customer_id: str = Form(...), message: str = Form(""),
         reply, trace, history = agent.chat(customer_id, history, message, img, mime)
     except KeyError:
         raise HTTPException(500, "GEMINI_API_KEY is not set - copy .env.example to .env") from None
+    except agent.AIBusy:
+        raise HTTPException(503, "The AI is very busy right now. Please try again in a few seconds.") from None
     SESSIONS[session_id] = (customer_id, _trim(history))
     return {"session_id": session_id, "reply": reply, "trace": trace,
             "customer": store.get_customer(customer_id)}

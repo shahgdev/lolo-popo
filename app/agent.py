@@ -6,14 +6,20 @@ import os
 from datetime import date
 from typing import Any
 
+import httpx
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
 from pydantic import BaseModel
 
 from . import store
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")  # fastest in our 2026-12-19 benchmark
+# Tried in order when a model is overloaded (503) or rate-limited (429), so a busy model never stalls the demo.
+FALLBACKS = [m.strip() for m in os.getenv(
+    "GEMINI_FALLBACKS", "gemini-4-helium,gemini-3.5-flash-lite,gemini-3.6-flash").split(",") if m.strip()]
 MAX_STEPS = 8
+REQUEST_TIMEOUT_MS = 45_000
 
 SYSTEM = """You are Liv Copilot, the assistant inside the Bogo Liv lifestyle offers app in Pakistan.
 Members get buy-one-get-one (BOGO) and discount offers at partner merchants, by tier (classic, gold, platinum).
@@ -46,17 +52,49 @@ If the image is not a bill, or the total is not clearly legible, set readable=fa
 _client: genai.Client | None = None
 
 
+_preferred: str | None = None  # last model that answered; tried first next time
+
+
+class AIBusy(RuntimeError):
+    """Every model in the chain was overloaded or unreachable."""
+
+
 def client() -> genai.Client:
     global _client
     if _client is None:
-        _client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        _client = genai.Client(
+            api_key=os.environ["GEMINI_API_KEY"],
+            # one quick attempt per model; we fail over to the next model instead of retrying for minutes
+            http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS,
+                                           retry_options=types.HttpRetryOptions(attempts=1)),
+        )
     return _client
+
+
+def generate(**kwargs: Any) -> types.GenerateContentResponse:
+    """generate_content with model failover on 429/5xx/timeouts."""
+    global _preferred
+    chain = list(dict.fromkeys([m for m in [_preferred, MODEL, *FALLBACKS] if m]))
+    last: Exception | None = None
+    for model in chain:
+        try:
+            resp = client().models.generate_content(model=model, **kwargs)
+            _preferred = model
+            return resp
+        except genai_errors.APIError as e:
+            if e.code in (429, 500, 502, 503, 504):
+                last = e
+                continue
+            raise
+        except (httpx.TimeoutException, httpx.TransportError) as e:
+            last = e
+            continue
+    raise AIBusy(f"all Gemini models busy or unreachable: {last}")
 
 
 def read_bill(image: bytes, mime_type: str) -> dict[str, Any]:
     """Gemini vision -> structured JSON. The model reads; code validates later."""
-    resp = client().models.generate_content(
-        model=MODEL,
+    resp = generate(
         contents=[types.Part.from_bytes(data=image, mime_type=mime_type), BILL_PROMPT],
         config=types.GenerateContentConfig(
             response_mime_type="application/json", response_schema=BillRead, temperature=0),
@@ -136,7 +174,7 @@ def chat(customer_id: str, history: list[types.Content], message: str,
         temperature=0.4,
     )
     for _ in range(MAX_STEPS):
-        resp = client().models.generate_content(model=MODEL, contents=history, config=config)
+        resp = generate(contents=history, config=config)
         cand = resp.candidates[0].content
         history.append(cand)
         calls = [p.function_call for p in (cand.parts or []) if p.function_call]

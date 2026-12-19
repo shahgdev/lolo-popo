@@ -8,6 +8,9 @@ from app import store
 @pytest.fixture(autouse=True)
 def clean_runtime(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "RUNTIME", tmp_path)
+    store.reload(from_seed=True)
+    yield
+    store.reload()
 
 
 TODAY = date(2026, 12, 19)

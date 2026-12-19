@@ -20,7 +20,7 @@ FALLBACKS = [m.strip() for m in os.getenv(
 MAX_STEPS = 8
 REQUEST_TIMEOUT_MS = 45_000
 
-SYSTEM = """You are Liv Copilot, the assistant inside the Bogo Liv lifestyle offers app in Pakistan.
+SYSTEM = """You are Lolo Popo, the assistant inside the Bogo Liv lifestyle offers app in Pakistan.
 Members get buy-one-get-one (BOGO) and discount offers at partner merchants, by tier (classic, gold, platinum).
 
 Rules:

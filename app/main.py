@@ -1,4 +1,4 @@
-"""FastAPI server: one chat endpoint plus a static page."""
+"""Lolo Popo API: customer agent, merchant growth agent, admin."""
 from __future__ import annotations
 
 import os
@@ -13,13 +13,13 @@ from fastapi import Body, FastAPI, File, Form, HTTPException, Response, UploadFi
 from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
-from . import agent, store  # noqa: E402
+from . import agent, merchant, merchant_agent, store  # noqa: E402
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 ALLOWED_IMAGES = {"image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"}
 
-app = FastAPI(title="Liv Copilot")
+app = FastAPI(title="Lolo Popo")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 SAMPLES = STATIC.parent / "samples"
 SAMPLES.mkdir(exist_ok=True)  # demo bills from scripts/make_sample_bills.py
@@ -27,6 +27,15 @@ app.mount("/samples", StaticFiles(directory=SAMPLES), name="samples")
 
 # in-memory conversations: session_id -> (customer_id, history)
 SESSIONS: dict[str, tuple[str, list]] = {}
+
+
+def _ai_error(e: Exception) -> str:
+    code = getattr(e, "code", None)
+    if code == 403:
+        return "The Gemini API is not enabled for this API key's Google Cloud project. Enable it, then try again."
+    if code in (400, 401):
+        return "The Gemini API key was rejected. Check GEMINI_API_KEY in .env."
+    return f"The AI service returned an error ({code}). Please try again."
 
 
 def _trim(history: list, keep: int = 40) -> list:
@@ -60,7 +69,11 @@ def customers() -> list[dict]:
 def meta() -> dict:
     return {"tiers": store.TIERS, "categories": store.CATEGORIES, "offer_types": store.OFFER_TYPES,
             "cities": store.CITIES, "days": store.DAYS,
-            "merchants": [{"id": m["id"], "name": m["name"]} for m in store.MERCHANTS]}
+            "merchants": [{"id": m["id"], "name": m["name"], "city": m["city"], "category": m["category"]}
+                          for m in store.MERCHANTS],
+            "areas": {city: sorted({x["area"] for x in store.CUSTOMERS + store.MERCHANTS if x["city"] == city})
+                      for city in store.CITIES},
+            "interests": sorted({t for c in store.CUSTOMERS for t in c["interests"]})}
 
 
 @app.get("/api/dashboard")
@@ -122,6 +135,7 @@ def reset() -> Response:
     shutil.rmtree(store.RUNTIME, ignore_errors=True)
     store.reload(from_seed=True)
     SESSIONS.clear()
+    MERCHANT_SESSIONS.clear()
     return Response(status_code=204)
 
 
@@ -151,6 +165,93 @@ async def chat(customer_id: str = Form(...), message: str = Form(""),
         raise HTTPException(500, "GEMINI_API_KEY is not set - copy .env.example to .env") from None
     except agent.AIBusy:
         raise HTTPException(503, "The AI is very busy right now. Please try again in a few seconds.") from None
+    except agent.genai_errors.APIError as e:
+        raise HTTPException(502, _ai_error(e)) from None
     SESSIONS[session_id] = (customer_id, _trim(history))
     return {"session_id": session_id, "reply": reply, "trace": trace, "model": agent._preferred,
             "customer": store.get_customer(customer_id)}
+
+
+# ---------- Theme 02: merchant growth ----------
+
+MERCHANT_SESSIONS: dict[str, tuple[str, list]] = {}
+
+
+def _merchant_or_404(mid: str) -> str:
+    if mid not in store.MERCHANT_BY_ID:
+        raise HTTPException(404, "unknown merchant")
+    return mid
+
+
+@app.get("/api/overview")
+def overview() -> dict:
+    return {**store.dashboard(), **merchant.network_overview()}
+
+
+@app.get("/api/merchants/{mid}/insights")
+def merchant_insights(mid: str) -> dict:
+    return merchant.insights(_merchant_or_404(mid))
+
+
+@app.get("/api/merchants/{mid}/audience")
+def merchant_audience(mid: str, interest: str = "", area: str = "", tier: str = "") -> dict:
+    r = merchant.find_audience(_merchant_or_404(mid), interest or None, area or None, tier or None)
+    r.pop("_ids", None)
+    return r
+
+
+@app.get("/api/campaigns")
+def campaigns(merchant_id: str = "") -> list[dict]:
+    return merchant.list_campaigns(merchant_id or None)
+
+
+@app.post("/api/campaigns", status_code=201)
+def create_campaign(data: dict = Body(...)) -> dict:
+    mid = _merchant_or_404(str(data.get("merchant_id", "")))
+    keep = {"title", "message_en", "message_ur", "discount_pct", "interest", "area", "tier", "partner_id", "channel"}
+    try:
+        return merchant.draft_campaign(mid, **{k: (v or None) if k in {"interest", "area", "tier", "partner_id"} else v
+                                             for k, v in data.items() if k in keep})
+    except store.ValidationError as e:
+        raise HTTPException(422, str(e)) from None
+
+
+@app.post("/api/campaigns/{cid}/{status}")
+def campaign_status(cid: str, status: str) -> dict:
+    try:
+        return merchant.set_campaign_status(cid, {"approve": "approved", "pause": "paused", "draft": "draft"}.get(status, status))
+    except store.ValidationError as e:
+        raise HTTPException(422, str(e)) from None
+    except KeyError:
+        raise HTTPException(404, "not found") from None
+
+
+@app.delete("/api/campaigns/{cid}", status_code=204)
+def campaign_delete(cid: str) -> Response:
+    try:
+        merchant.delete_campaign(cid)
+    except KeyError:
+        raise HTTPException(404, "not found") from None
+    return Response(status_code=204)
+
+
+@app.post("/api/merchant-chat")
+def merchant_chat(data: dict = Body(...)) -> dict:
+    mid = _merchant_or_404(str(data.get("merchant_id", "")))
+    message = str(data.get("message", "")).strip()
+    if not message:
+        raise HTTPException(400, "empty message")
+    sid = str(data.get("session_id", ""))
+    if not sid or sid not in MERCHANT_SESSIONS or MERCHANT_SESSIONS[sid][0] != mid:
+        sid = uuid.uuid4().hex
+        MERCHANT_SESSIONS[sid] = (mid, [])
+    try:
+        reply, trace, history = merchant_agent.chat(mid, MERCHANT_SESSIONS[sid][1], message)
+    except KeyError:
+        raise HTTPException(500, "GEMINI_API_KEY is not set - copy .env.example to .env") from None
+    except agent.AIBusy:
+        raise HTTPException(503, "The AI is very busy right now. Please try again in a few seconds.") from None
+    except agent.genai_errors.APIError as e:
+        raise HTTPException(502, _ai_error(e)) from None
+    MERCHANT_SESSIONS[sid] = (mid, _trim(history))
+    return {"session_id": sid, "reply": reply, "trace": trace, "model": agent._preferred}

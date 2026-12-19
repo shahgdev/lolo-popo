@@ -1,5 +1,5 @@
 @echo off
-REM One-click launcher for Liv Copilot. Opens http://127.0.0.1:8000 in your browser.
+REM One-click launcher for Lolo Popo. Opens http://127.0.0.1:8000 in your browser.
 cd /d "%~dp0"
 set "PY=%USERPROFILE%\.venvs\bogo-liv-agent\Scripts\python.exe"
 if not exist "%PY%" set "PY=.venv\Scripts\python.exe"

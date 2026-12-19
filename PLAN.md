@@ -1,4 +1,4 @@
-# Liv Copilot: an AI agent for Bogo Liv
+# Lolo Popo: an AI agent for Bogo Liv
 
 DevFest Pakistan '26 buildathon. Theme 01 is the hero, and Theme 02 is the stretch that closes the loop.
 

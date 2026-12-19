@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liv Copilot</title>
+<title>Lolo Popo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -26,14 +26,19 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-growth" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
   <symbol id="i-chat-new" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM12 7v6M9 10h6"/></symbol>
 </svg>
 
 <div class="shell">
   <aside class="side">
-    <div class="brand"><div class="mark" aria-hidden="true">L</div><div><b>Liv Copilot</b><small>AI for Bogo Liv</small></div></div>
+    <div class="brand"><div class="mark" aria-hidden="true">LP</div><div><b>Lolo Popo</b><small>AI agents for Bogo Liv</small></div></div>
     <nav class="menu" aria-label="Main">
       <a href="#/copilot"><svg class="i"><use href="#i-chat"/></svg><span>Copilot</span></a>
+      <a href="#/studio"><svg class="i"><use href="#i-growth"/></svg><span>Growth Studio</span></a>
       <a href="#/dashboard"><svg class="i"><use href="#i-dash"/></svg><span>Dashboard</span></a>
       <a href="#/customers"><svg class="i"><use href="#i-users"/></svg><span>Customers</span></a>
       <a href="#/merchants"><svg class="i"><use href="#i-store"/></svg><span>Merchants</span></a>
@@ -93,12 +98,68 @@
     <section class="view" id="v-dashboard" aria-labelledby="h-dash">
       <div class="head"><div><span class="kicker">Live from the agent</span><h1 id="h-dash">The <em>Pulse</em></h1>
         <p>Members, merchants and what the agent is hearing right now.</p></div></div>
-      <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
       <div class="kpis" id="kpis"></div>
-      <div class="grid2">
-        <div class="neu card"><h2 class="label">Members by tier</h2><div class="split" id="tierSplit"></div><div class="legend" id="tierLegend"></div></div>
+      <div class="grid-main">
+        <div class="neu card span2"><h2 class="label">Redemptions per week · all merchants</h2><div class="chart" id="netWeekly"></div></div>
+        <div class="neu card"><h2 class="label">By category</h2><div class="bars" id="netCategory"></div></div>
+        <div class="neu card"><h2 class="label">By city</h2><div class="bars" id="netCity"></div></div>
+        <div class="neu card"><h2 class="label">Members by tier</h2><div class="bars" id="tierBars"></div></div>
         <div class="neu card"><h2 class="label">Top merchants · 90 days</h2><div class="bars" id="topMerchants"></div></div>
-        <div class="neu card"><h2 class="label">Demand signals</h2><p class="hint">Preferences the agent saved from chats. Theme 02 turns these into merchant campaigns.</p><div class="tags" id="signals"></div></div>
+        <div class="neu card span2"><h2 class="label">Demand signals</h2><p class="hint">What members told the Copilot they want. The Growth Studio turns these into campaigns.</p><div class="tags" id="signals"></div></div>
+      </div>
+    </section>
+
+    <!-- GROWTH STUDIO (Theme 02) -->
+    <section class="view" id="v-studio" aria-labelledby="h-studio">
+      <div class="head">
+        <div><span class="kicker">Theme 02 · Merchant growth</span><h1 id="h-studio">Grow <em>together.</em></h1>
+          <p>Customer intelligence, acquisition and campaigns for one merchant. Counts only: no customer is ever named.</p></div>
+        <div class="field"><label for="mSel">Merchant</label><select class="input" id="mSel"></select></div>
+      </div>
+      <div class="kpis" id="sKpis"></div>
+      <div class="grid-main">
+        <div class="neu card span2"><h2 class="label">Visits per week · last 13 weeks</h2><div class="chart" id="sWeekly"></div></div>
+        <div class="neu card"><h2 class="label">Busiest days</h2><div class="chart" id="sWeekday"></div></div>
+        <div class="neu card"><h2 class="label">Customer segments</h2><div class="segs" id="sSegs"></div></div>
+        <div class="neu card"><h2 class="label">Visits by tier</h2><div class="bars" id="sTiers"></div><h2 class="label" style="margin-top:22px">Versus the area</h2><div id="sCompare"></div></div>
+        <div class="neu card"><h2 class="label">Top offers</h2><div class="bars" id="sOffers"></div></div>
+      </div>
+
+      <div class="section-title"><h2>Find new customers</h2><p>People in this city who match, and have never visited.</p></div>
+      <div class="neu card audience">
+        <div class="filters">
+          <div class="field"><label for="aInterest">Interest</label><select class="input" id="aInterest"></select></div>
+          <div class="field"><label for="aArea">Area</label><select class="input" id="aArea"></select></div>
+          <div class="field"><label for="aTier">Tier</label><select class="input" id="aTier"></select></div>
+        </div>
+        <div class="aud-out">
+          <div class="aud-num"><big id="aSize">0</big><small>potential new customers</small>
+            <button class="btn" id="aDraft" type="button"><svg class="i"><use href="#i-target"/></svg>Draft campaign</button></div>
+          <div class="bars" id="aAreas"></div>
+        </div>
+      </div>
+
+      <div class="section-title"><h2>Partner up</h2><p>Nearby non-competing merchants who share your customers.</p></div>
+      <div class="partners" id="sPartners"></div>
+
+      <div class="section-title"><h2>Growth agent &amp; campaigns</h2><p>Ask in plain words. The agent drafts; only you can approve.</p></div>
+      <div class="grid-agent">
+        <div class="neu chatbox small" id="mChatbox">
+          <div class="log" id="mLog" aria-live="polite"></div>
+          <form class="composer" id="mComposer">
+            <div class="prompts" id="mPrompts">
+              <button type="button">Who should I target this month?</button>
+              <button type="button">How do I win back lapsed customers?</button>
+              <button type="button">Draft a joint campaign with a nearby salon</button>
+              <button type="button">Mere naye customers kahan se aayenge?</button>
+            </div>
+            <div class="row"><label class="sr" for="mq">Message</label><input class="input" id="mq" autocomplete="off" placeholder="Ask the growth agent…">
+              <button class="btn" id="mSend" type="submit"><svg class="i"><use href="#i-send"/></svg><span>Send</span></button></div>
+          </form>
+        </div>
+        <div class="neu card campaigns"><div class="camp-head"><h2 class="label">Campaigns</h2>
+          <button class="btn ghost" id="newCamp" type="button"><svg class="i"><use href="#i-plus"/></svg>New</button></div>
+          <div id="sCamps"></div></div>
       </div>
     </section>
 
@@ -131,6 +192,25 @@
     <div class="dlg-head"><h3 id="dlgTitle">Edit</h3><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="dlg-body" id="dlgBody"></div>
     <div class="dlg-foot"><span class="err" id="dlgErr" role="alert"></span><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit" id="dlgSave">Save</button></div>
+  </form>
+</dialog>
+
+<!-- campaign dialog -->
+<dialog id="cmpDlg" aria-labelledby="cmpTitle">
+  <form id="cmpForm" novalidate>
+    <div class="dlg-head"><h3 id="cmpTitle">New campaign</h3><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="dlg-body">
+      <div class="field wide"><label for="c-title">Title</label><input class="input" id="c-title" name="title"></div>
+      <div class="field"><label for="c-channel">Channel</label><select class="input" id="c-channel" name="channel"><option value="push">Push</option><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="in_app">In app</option></select></div>
+      <div class="field"><label for="c-discount">Discount %</label><input class="input" id="c-discount" name="discount_pct" type="number" min="0" max="50" value="20"><span class="hint">Capped at 50% in code.</span></div>
+      <div class="field"><label for="c-interest">Audience interest</label><select class="input" id="c-interest" name="interest"></select></div>
+      <div class="field"><label for="c-area">Audience area</label><select class="input" id="c-area" name="area"></select></div>
+      <div class="field"><label for="c-tier">Audience tier</label><select class="input" id="c-tier" name="tier"></select></div>
+      <div class="field"><label for="c-partner">Partner (joint campaign)</label><select class="input" id="c-partner" name="partner_id"></select></div>
+      <div class="field wide"><label for="c-en">Message (English)</label><textarea class="input area" id="c-en" name="message_en" rows="3"></textarea></div>
+      <div class="field wide"><label for="c-ur">Message (Roman Urdu)</label><textarea class="input area" id="c-ur" name="message_ur" rows="3"></textarea></div>
+    </div>
+    <div class="dlg-foot"><span class="err" id="cmpErr" role="alert"></span><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit" id="cmpSave">Save draft</button></div>
   </form>
 </dialog>
 

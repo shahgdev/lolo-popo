@@ -1,4 +1,4 @@
-# Liv Copilot: AI agent for Bogo Liv
+# Lolo Popo: AI agent for Bogo Liv
 
 DevFest Pakistan '26 buildathon, Theme 01 (smarter customer experiences).
 

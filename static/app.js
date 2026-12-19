@@ -1,4 +1,4 @@
-/* Liv Copilot front end: hash router, chat, admin tables, dashboard. No framework. */
+/* Lolo Popo front end: hash router, chat, admin tables, dashboard. No framework. */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,7 +37,8 @@ function route() {
     if (a.getAttribute('href') === '#/' + name) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  if (name === 'dashboard') loadDashboard();
+  if (name === 'dashboard') loadDashboard().catch(e => toast(e.message, true));
+  if (name === 'studio') loadStudio().catch(e => toast(e.message, true));
   if (name === 'rewards') loadRewards();
   if (TABLE_VIEWS.includes(name)) loadTable(name);
   if (name === 'copilot') refreshMember();
@@ -89,7 +90,7 @@ function greet() {
   session = ''; log.innerHTML = '';
   if (!c) { bubble('bot', 'No members yet. Add one on the Customers page.'); return; }
   paintMember(c);
-  bubble('bot', `Salaam ${c.name.split(' ')[0]}! I'm your Liv Copilot.\nAsk me for deals, or attach a bill photo to earn points.`);
+  bubble('bot', `Salaam ${c.name.split(' ')[0]}! I'm Lolo Popo, your Bogo Liv copilot.\nAsk me for deals, or attach a bill photo to earn points.`);
 }
 $('#who').addEventListener('change', greet);
 $('#newChat').addEventListener('click', greet);
@@ -184,30 +185,228 @@ $('#composer').addEventListener('submit', async e => {
   } finally { $('#send').disabled = false; $('#q').focus(); }
 });
 
+/* ---------------- charts (hand-written SVG, one series, red) ---------------- */
+function tipFor(el) {
+  let t = $('.tip', el);
+  if (!t) { t = document.createElement('div'); t.className = 'tip'; el.appendChild(t); }
+  return t;
+}
+const shortDate = iso => new Date(iso + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+function lineChart(el, pts, { label = 'visits', fmt = v => v.toLocaleString() } = {}) {
+  const W = 640, H = 220, L = 36, R = 12, T = 14, B = 26;
+  const max = Math.max(1, ...pts.map(p => p.y));
+  const nice = Math.ceil(max / 4) * 4 || 4;
+  const x = i => L + (W - L - R) * (pts.length === 1 ? .5 : i / (pts.length - 1));
+  const y = v => T + (H - T - B) * (1 - v / nice);
+  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.y).toFixed(1)}`).join('');
+  const area = `${path}L${x(pts.length - 1)},${y(0)}L${x(0)},${y(0)}Z`;
+  const ticks = [0, nice / 2, nice];
+  const peak = pts.reduce((a, p, i) => p.y > pts[a].y ? i : a, 0);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)} per week, peak ${pts[peak].y}">
+    <defs><linearGradient id="redFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2d2d" stop-opacity=".28"/><stop offset="1" stop-color="#ff2d2d" stop-opacity="0"/></linearGradient></defs>
+    <g class="grid">${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/>`).join('')}</g>
+    <g class="axis">${ticks.map(t => `<text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join('')}
+      ${pts.map((p, i) => i % 3 === 0 || i === pts.length - 1 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(p.x)}</text>` : '').join('')}</g>
+    <path class="areafill" d="${area}"/><path class="line" d="${path}"/>
+    <circle class="dotm" cx="${x(peak)}" cy="${y(pts[peak].y)}" r="5"/>
+    <text class="val" x="${x(peak)}" y="${y(pts[peak].y) - 12}" text-anchor="middle">${fmt(pts[peak].y)}</text>
+    <line class="cross" id="cx" y1="${T}" y2="${H - B}" style="display:none"/>
+    <circle class="dotm" id="cd" r="5" style="display:none"/>
+    ${pts.map((p, i) => `<rect class="hit" data-i="${i}" x="${x(i) - (W - L - R) / pts.length / 2}" y="${T}" width="${(W - L - R) / pts.length}" height="${H - T - B}"/>`).join('')}
+  </svg>`;
+  const tip = tipFor(el), svg = $('svg', el);
+  svg.addEventListener('mousemove', e => {
+    const r = e.target.closest('.hit'); if (!r) return;
+    const i = +r.dataset.i, scale = svg.getBoundingClientRect().width / W;
+    $('#cx', svg).setAttribute('x1', x(i)); $('#cx', svg).setAttribute('x2', x(i)); $('#cx', svg).style.display = '';
+    $('#cd', svg).setAttribute('cx', x(i)); $('#cd', svg).setAttribute('cy', y(pts[i].y)); $('#cd', svg).style.display = '';
+    tip.textContent = `Week of ${pts[i].x}: ${fmt(pts[i].y)} ${label}`;
+    tip.style.left = x(i) * scale + 'px'; tip.style.top = y(pts[i].y) * scale + 'px'; tip.classList.add('on');
+  });
+  svg.addEventListener('mouseleave', () => { tip.classList.remove('on'); $('#cx', svg).style.display = 'none'; $('#cd', svg).style.display = 'none'; });
+}
+
+function columnChart(el, items) {
+  const W = 320, H = 200, T = 22, B = 24, gap = 10;
+  const max = Math.max(1, ...items.map(d => d.v));
+  const bw = (W - gap * (items.length - 1)) / items.length;
+  const top = items.reduce((a, d, i) => d.v > items[a].v ? i : a, 0);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visits by weekday, busiest ${esc(items[top].k)}">
+    ${items.map((d, i) => { const h = (H - T - B) * d.v / max, x = i * (bw + gap), yy = H - B - h;
+      return `<g><title>${esc(d.k)}: ${d.v} visits</title>
+        <path class="col ${i === top ? '' : 'dim'}" d="M${x},${H - B}V${yy + 4}q0,-4 4,-4h${bw - 8}q4,0 4,4V${H - B}Z"/>
+        ${i === top ? `<text class="val" x="${x + bw / 2}" y="${yy - 6}" text-anchor="middle">${d.v}</text>` : ''}
+        <g class="axis"><text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${esc(d.k)}</text></g></g>`; }).join('')}
+  </svg>`;
+}
+
+function bars(el, items, { fmt = v => v.toLocaleString(), cls } = {}) {
+  const max = Math.max(1, ...items.map(d => d.v));
+  el.innerHTML = items.length ? items.map(d => `<div class="bar" title="${esc(d.k)}: ${fmt(d.v)}"><span>${esc(d.k)}</span>
+    <div class="track"><div class="fill ${cls ? cls(d) : ''}" style="width:${d.v / max * 100}%"></div></div><span>${fmt(d.v)}</span></div>`).join('')
+    : '<span class="hint">No data yet.</span>';
+}
+
 /* ---------------- dashboard ---------------- */
 async function loadDashboard() {
-  const d = await api('/api/dashboard');
+  const d = await api('/api/overview');
   $('#kpis').innerHTML = [
-    ['Members', d.customers.toLocaleString(), true], ['Merchants', d.merchants], ['Live offers', d.offers],
+    ['Members', d.customers, true], ['Merchants', d.merchants], ['Live offers', d.offers],
     ['Bills scanned', d.bills_scanned], ['Points awarded', d.points_awarded.toLocaleString()],
-    ['Saved · 90 days', pkr(d.saved_pkr_90d)],
+    ['Campaigns live', `${d.campaigns.approved}/${d.campaigns.total}`],
+    ['Campaign reach', d.campaigns.reach], ['Saved · 90 days', pkr(d.saved_pkr_90d)],
   ].map(([k, v, hot]) => `<div class="kpi ${hot ? 'hot' : 'neu'}"><small>${k}</small><big>${esc(v)}</big></div>`).join('');
-  const total = Object.values(d.tiers).reduce((a, b) => a + b, 0) || 1;
-  const colors = { classic: '#a8a8ad', gold: '#fbbf24', platinum: '#ff2d2d' };
-  $('#tierSplit').innerHTML = Object.entries(d.tiers).map(([t, n]) =>
-    n ? `<div style="flex:${n};background:${colors[t]}" title="${t}: ${n}">${n}</div>` : '').join('');
-  $('#tierLegend').innerHTML = Object.entries(d.tiers).map(([t, n]) =>
-    `<span><i style="background:${colors[t]}"></i>${t} ${Math.round(n / total * 100)}%</span>`).join('');
-  const max = Math.max(1, ...d.top_merchants.map(m => m.redemptions));
-  $('#topMerchants').innerHTML = d.top_merchants.map(m => `<div class="bar"><span>${esc(m.name)}</span>
-    <div class="track"><div class="fill" style="width:${m.redemptions / max * 100}%"></div></div><span>${m.redemptions}</span></div>`).join('');
+  lineChart($('#netWeekly'), d.weekly.map(w => ({ x: shortDate(w.week), y: w.visits })), { label: 'redemptions' });
+  bars($('#netCategory'), d.by_category.map(c => ({ k: c.label, v: c.value })));
+  bars($('#netCity'), d.by_city.map(c => ({ k: c.label, v: c.value })));
+  bars($('#tierBars'), Object.entries(d.tiers).map(([k, v]) => ({ k, v })), { cls: x => 'tier-' + x.k });
+  bars($('#topMerchants'), d.top_merchants.map(m => ({ k: m.name, v: m.redemptions })));
   $('#signals').innerHTML = d.demand_signals.length
     ? d.demand_signals.map(s => `<span class="chip">${esc(s.tag)} · ${s.count}</span>`).join('')
     : '<span class="hint">No signals yet. Chat with the Copilot to create some.</span>';
-  const tick = [`${d.customers} members`, `${d.offers} live offers`, `${pkr(d.saved_pkr_90d)} saved in 90 days`,
-    `${d.bills_scanned} bills scanned`, `${d.points_awarded.toLocaleString()} points awarded`, 'Model decides · code does the maths'];
-  $('#ticker').innerHTML = [...tick, ...tick].map(t => `<span>${esc(t)} ✱</span>`).join('');
 }
+
+/* ---------------- growth studio (Theme 02) ---------------- */
+let studio = { mid: null, data: null, session: '' };
+const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? 'selected' : ''}>${esc(l)}</option>`;
+function merchantInfo(mid) { return META.merchants.find(m => m.id === mid); }
+
+async function loadStudio() {
+  await loadMeta();
+  const sel = $('#mSel');
+  if (!sel.options.length || sel.options.length !== META.merchants.length) {
+    sel.innerHTML = META.merchants.map(m => opt(m.id, `${m.name} · ${m.city}`)).join('');
+    if (studio.mid && META.merchants.some(m => m.id === studio.mid)) sel.value = studio.mid;
+  }
+  if (studio.mid !== sel.value) { studio.mid = sel.value; studio.session = ''; $('#mLog').innerHTML = ''; mGreet(); }
+  const m = merchantInfo(studio.mid);
+  const areas = META.areas[m.city] || [];
+  $('#aInterest').innerHTML = opt('', `Fits ${m.category} (default)`) + META.interests.map(i => opt(i, i)).join('');
+  $('#aArea').innerHTML = opt('', `All of ${m.city}`) + areas.map(a => opt(a, a)).join('');
+  $('#aTier').innerHTML = opt('', 'Any tier') + META.tiers.map(t => opt(t, t)).join('');
+  const d = studio.data = await api(`/api/merchants/${studio.mid}/insights`);
+  const s = d.stats, c = d.compare;
+  $('#sKpis').innerHTML = [
+    ['Visits · 90 days', s.visits_90d, true], ['Unique customers', s.unique_customers],
+    ['Revenue', pkr(s.revenue_pkr)], ['Average bill', pkr(s.avg_bill_pkr)],
+  ].map(([k, v, hot]) => `<div class="kpi ${hot ? 'hot' : 'neu'}"><small>${k}</small><big>${esc(v)}</big></div>`).join('');
+  lineChart($('#sWeekly'), s.weekly.map(w => ({ x: shortDate(w.week), y: w.visits })));
+  columnChart($('#sWeekday'), s.by_weekday.map(w => ({ k: w.day, v: w.visits })));
+  const segName = { new: 'New', regular: 'Regulars', lapsed: 'Lapsed', big_spenders: 'Big spenders' };
+  $('#sSegs').innerHTML = Object.entries(d.segments.segments).map(([k, v]) =>
+    `<div class="seg"><big>${v}</big><b>${segName[k]}</b><small>${esc(d.segments.definitions[k])}</small></div>`).join('');
+  bars($('#sTiers'), s.by_tier.map(t => ({ k: t.tier, v: t.visits })), { cls: x => 'tier-' + x.k });
+  $('#sCompare').innerHTML = `<div class="cmp"><div><small>Your visits</small><b>${c.your_visits}</b><small>area avg ${c.peer_avg_visits}</small></div>
+    <div><small>Your avg bill</small><b>${pkr(c.your_avg_bill)}</b><small>area avg ${pkr(c.peer_avg_bill)}</small></div></div>
+    <div class="rank">Rank <em>#${c.rank_by_visits}</em> of ${c.of} ${esc(s.category)}s in ${esc(s.city)}</div>`;
+  bars($('#sOffers'), s.top_offers.map(o => ({ k: o.title, v: o.redemptions })));
+  paintAudience(d.audience);
+  $('#sPartners').innerHTML = d.partners.length ? d.partners.map(p => `<div class="neu partner">
+      <span class="kicker">${esc(p.category)} · ${esc(p.area)}</span><div class="pname">${esc(p.name)}</div>
+      <div class="nums"><div><b>${p.shared_customers}</b><small>shared</small></div><div><b>${p.their_customers_new_to_you}</b><small>new to you</small></div></div>
+      <p>${esc(p.idea)}</p>
+      <button class="btn ghost" type="button" data-partner="${esc(p.merchant_id)}"><svg class="i"><use href="#i-link"/></svg>Joint campaign</button></div>`).join('')
+    : '<p class="hint">No other-category merchants in this city yet.</p>';
+  paintCampaigns(d.campaigns);
+}
+$('#mSel').addEventListener('change', () => loadStudio().catch(e => toast(e.message, true)));
+
+function paintAudience(a) {
+  $('#aSize').textContent = a.size;
+  bars($('#aAreas'), a.by_area.map(x => ({ k: x.area, v: x.count })));
+}
+async function refreshAudience() {
+  const q = new URLSearchParams({ interest: $('#aInterest').value, area: $('#aArea').value, tier: $('#aTier').value });
+  paintAudience(await api(`/api/merchants/${studio.mid}/audience?${q}`));
+}
+['#aInterest', '#aArea', '#aTier'].forEach(id => $(id).addEventListener('change', () => refreshAudience().catch(e => toast(e.message, true))));
+
+function paintCampaigns(list) {
+  $('#sCamps').innerHTML = list.length ? list.map(c => `<div class="camp">
+    <div class="ct"><b>${esc(c.title)}</b><span class="pstatus ${esc(c.status)}">${esc(c.status)}</span></div>
+    <div class="meta">${esc(c.channel)} · ${c.discount_pct}% off · reaches ${c.audience_size}${c.partner ? ' · with ' + esc(c.partner) : ''}</div>
+    <div class="msg-preview">${esc(c.message_en)}</div>${c.message_ur ? `<div class="meta">${esc(c.message_ur)}</div>` : ''}
+    <div class="acts">${c.status !== 'approved' ? `<button class="btn" type="button" data-approve="${esc(c.id)}"><svg class="i"><use href="#i-check"/></svg>Approve</button>`
+      : `<button class="btn ghost" type="button" data-pause="${esc(c.id)}">Pause</button>`}
+      <button class="icon-btn danger" type="button" data-cdel="${esc(c.id)}" aria-label="Delete ${esc(c.title)}">${icon('trash')}</button></div></div>`).join('')
+    : '<div class="muted-empty">No campaigns yet. Ask the growth agent, or press New.</div>';
+}
+async function refreshCampaigns() { paintCampaigns(await api(`/api/campaigns?merchant_id=${studio.mid}`)); }
+$('#sCamps').addEventListener('click', async e => {
+  const a = e.target.closest('[data-approve]'), p = e.target.closest('[data-pause]'), d = e.target.closest('[data-cdel]');
+  try {
+    if (a) { await api(`/api/campaigns/${a.dataset.approve}/approve`, { method: 'POST' }); toast('Campaign approved'); }
+    if (p) { await api(`/api/campaigns/${p.dataset.pause}/pause`, { method: 'POST' }); toast('Campaign paused'); }
+    if (d) return ask('Delete this campaign?', 'The draft or live campaign will be removed.', 'Delete',
+      async () => { await api(`/api/campaigns/${d.dataset.cdel}`, { method: 'DELETE' }); toast('Deleted'); await refreshCampaigns(); });
+    if (a || p) await refreshCampaigns();
+  } catch (err) { toast(err.message, true); }
+});
+
+const cmpDlg = $('#cmpDlg');
+$$('[data-close]', cmpDlg).forEach(b => b.addEventListener('click', () => cmpDlg.close()));
+function openCampaign(pre = {}) {
+  const m = merchantInfo(studio.mid);
+  $('#cmpTitle').textContent = pre.partner_id ? 'Joint campaign' : 'New campaign';
+  $('#c-title').value = pre.title || '';
+  $('#c-interest').innerHTML = opt('', `Fits ${m.category}`) + META.interests.map(i => opt(i, i, i === pre.interest)).join('');
+  $('#c-area').innerHTML = opt('', `All of ${m.city}`) + (META.areas[m.city] || []).map(a => opt(a, a, a === pre.area)).join('');
+  $('#c-tier').innerHTML = opt('', 'Any tier') + META.tiers.map(t => opt(t, t, t === pre.tier)).join('');
+  $('#c-partner').innerHTML = opt('', 'None') + META.merchants.filter(x => x.id !== m.id && x.city === m.city && x.category !== m.category)
+    .map(x => opt(x.id, `${x.name} (${x.category})`, x.id === pre.partner_id)).join('');
+  $('#c-en').value = pre.message_en || ''; $('#c-ur').value = pre.message_ur || ''; $('#c-discount').value = 20;
+  $('#cmpErr').textContent = '';
+  cmpDlg.showModal(); $('#c-title').focus();
+}
+$('#newCamp').addEventListener('click', () => openCampaign());
+$('#aDraft').addEventListener('click', () => {
+  const m = merchantInfo(studio.mid), i = $('#aInterest').value;
+  openCampaign({ interest: i, area: $('#aArea').value, tier: $('#aTier').value,
+    title: `${i ? i[0].toUpperCase() + i.slice(1) : 'New faces'} at ${m.name}`,
+    message_en: `First time at ${m.name}? Show your Bogo Liv card for 20% off this week.`,
+    message_ur: `${m.name} pehli dafa? Is hafte Bogo Liv card dikha kar 20% off payein.` });
+});
+$('#sPartners').addEventListener('click', e => {
+  const b = e.target.closest('[data-partner]'); if (!b) return;
+  const m = merchantInfo(studio.mid), p = merchantInfo(b.dataset.partner);
+  openCampaign({ partner_id: p.id, title: `${m.name} × ${p.name}`,
+    message_en: `Spend at ${m.name}, unlock 20% at ${p.name} this week (and the other way round).`,
+    message_ur: `${m.name} par kharch karein aur is hafte ${p.name} par 20% off payein.` });
+});
+$('#cmpForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = Object.fromEntries(new FormData(e.target));
+  body.merchant_id = studio.mid; body.discount_pct = Number(body.discount_pct);
+  $('#cmpSave').disabled = true;
+  try { await send('/api/campaigns', 'POST', body); cmpDlg.close(); toast('Draft saved. Approve it to go live.'); await refreshCampaigns(); }
+  catch (err) { $('#cmpErr').textContent = err.message; }
+  finally { $('#cmpSave').disabled = false; }
+});
+
+/* merchant growth agent chat */
+const mLog = $('#mLog');
+function mBubble(cls, text) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; mLog.appendChild(d); mLog.scrollTop = mLog.scrollHeight; return d; }
+function mGreet() { const m = merchantInfo(studio.mid); mBubble('bot', `Hi ${m.name}! I'm your growth agent. I can read your numbers, find new customers, and draft campaigns for you to approve.`); }
+$$('#mPrompts button').forEach(b => b.addEventListener('click', () => { $('#mq').value = b.textContent; $('#mComposer').requestSubmit(); }));
+$('#mComposer').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = $('#mq').value.trim(); if (!q) return;
+  mBubble('me', q); $('#mq').value = ''; $('#mSend').disabled = true;
+  const wait = document.createElement('div'); wait.className = 'msg bot';
+  wait.innerHTML = '<span class="typing" aria-label="Thinking"><i></i><i></i><i></i></span>'; mLog.appendChild(wait);
+  try {
+    const r = await send('/api/merchant-chat', 'POST', { merchant_id: studio.mid, message: q, session_id: studio.session });
+    wait.remove(); studio.session = r.session_id; mBubble('bot', r.reply);
+    if (r.trace.length) {
+      const s = document.createElement('div'); s.className = 'steps';
+      s.innerHTML = `<span>Agent steps:</span>${r.trace.map(t => `<code>${esc(t.tool)}</code>`).join('<span>→</span>')}`;
+      mLog.appendChild(s); mLog.scrollTop = mLog.scrollHeight;
+    }
+    if (r.trace.some(t => t.tool === 'draft_campaign')) { await refreshCampaigns(); toast('The agent saved a draft. Review and approve it.'); }
+  } catch (err) { wait.remove(); mBubble('err', err.message); }
+  finally { $('#mSend').disabled = false; }
+});
 
 /* ---------------- rewards ---------------- */
 async function loadRewards() {

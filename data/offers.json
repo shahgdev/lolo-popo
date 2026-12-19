@@ -1,0 +1,796 @@
+[
+  {
+    "id": "o01",
+    "merchant_id": "m01",
+    "title": "20% off family platter",
+    "type": "percent_off",
+    "value": 20,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "wed"
+    ],
+    "typical_bill": 4200
+  },
+  {
+    "id": "o02",
+    "merchant_id": "m02",
+    "title": "BOGO BBQ platter",
+    "type": "bogo",
+    "value": 50,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 5700
+  },
+  {
+    "id": "o03",
+    "merchant_id": "m03",
+    "title": "20% off family platter",
+    "type": "percent_off",
+    "value": 20,
+    "tier": "gold",
+    "days": [
+      "tue",
+      "sat"
+    ],
+    "typical_bill": 3200
+  },
+  {
+    "id": "o04",
+    "merchant_id": "m04",
+    "title": "20% off family platter",
+    "type": "percent_off",
+    "value": 20,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 2300
+  },
+  {
+    "id": "o05",
+    "merchant_id": "m05",
+    "title": "BOGO BBQ platter",
+    "type": "bogo",
+    "value": 50,
+    "tier": "gold",
+    "days": [
+      "tue",
+      "wed",
+      "thu",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 6600
+  },
+  {
+    "id": "o06",
+    "merchant_id": "m06",
+    "title": "Buy 1 Get 1 coffee",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "tue",
+      "sat"
+    ],
+    "typical_bill": 1500
+  },
+  {
+    "id": "o07",
+    "merchant_id": "m07",
+    "title": "BOGO chai + paratha",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "wed",
+      "fri",
+      "sat"
+    ],
+    "typical_bill": 1400
+  },
+  {
+    "id": "o08",
+    "merchant_id": "m08",
+    "title": "Buy 1 Get 1 coffee",
+    "type": "bogo",
+    "value": 50,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 1500
+  },
+  {
+    "id": "o09",
+    "merchant_id": "m09",
+    "title": "BOGO chai + paratha",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 1200
+  },
+  {
+    "id": "o10",
+    "merchant_id": "m10",
+    "title": "BOGO chai + paratha",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 700
+  },
+  {
+    "id": "o11",
+    "merchant_id": "m11",
+    "title": "Free blow-dry with colour",
+    "type": "free_item",
+    "value": 0,
+    "tier": "platinum",
+    "days": [
+      "wed",
+      "sat"
+    ],
+    "typical_bill": 4800
+  },
+  {
+    "id": "o12",
+    "merchant_id": "m12",
+    "title": "30% off facial",
+    "type": "percent_off",
+    "value": 30,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "thu",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 6500
+  },
+  {
+    "id": "o13",
+    "merchant_id": "m13",
+    "title": "Buy 1 Get 1 haircut",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 3300
+  },
+  {
+    "id": "o14",
+    "merchant_id": "m14",
+    "title": "20% off new arrivals",
+    "type": "percent_off",
+    "value": 20,
+    "tier": "platinum",
+    "days": [
+      "thu",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 5600
+  },
+  {
+    "id": "o15",
+    "merchant_id": "m15",
+    "title": "20% off new arrivals",
+    "type": "percent_off",
+    "value": 20,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 7300
+  },
+  {
+    "id": "o16",
+    "merchant_id": "m16",
+    "title": "Buy 1 Get 1 on kurtas",
+    "type": "bogo",
+    "value": 50,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "typical_bill": 2400
+  },
+  {
+    "id": "o17",
+    "merchant_id": "m17",
+    "title": "Free gift wrap + 15% off",
+    "type": "free_item",
+    "value": 15,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 3900
+  },
+  {
+    "id": "o18",
+    "merchant_id": "m18",
+    "title": "25% off quarterly plan",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 6900
+  },
+  {
+    "id": "o19",
+    "merchant_id": "m19",
+    "title": "25% off quarterly plan",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "fri"
+    ],
+    "typical_bill": 3200
+  },
+  {
+    "id": "o20",
+    "merchant_id": "m20",
+    "title": "Free trainer session",
+    "type": "free_item",
+    "value": 0,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "thu",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 6400
+  },
+  {
+    "id": "o21",
+    "merchant_id": "m18",
+    "title": "Buy 1 Get 1 monthly pass",
+    "type": "bogo",
+    "value": 50,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 10200
+  },
+  {
+    "id": "o22",
+    "merchant_id": "m06",
+    "title": "25% off cakes",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "classic",
+    "days": [
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 1400
+  },
+  {
+    "id": "o23",
+    "merchant_id": "m18",
+    "title": "25% off quarterly plan",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 10600
+  },
+  {
+    "id": "o24",
+    "merchant_id": "m12",
+    "title": "30% off facial",
+    "type": "percent_off",
+    "value": 30,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "thu"
+    ],
+    "typical_bill": 4500
+  },
+  {
+    "id": "o25",
+    "merchant_id": "m01",
+    "title": "Free dessert with dinner",
+    "type": "free_item",
+    "value": 0,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "tue"
+    ],
+    "typical_bill": 2500
+  },
+  {
+    "id": "o26",
+    "merchant_id": "m08",
+    "title": "Buy 1 Get 1 coffee",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 1600
+  },
+  {
+    "id": "o27",
+    "merchant_id": "m08",
+    "title": "25% off cakes",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "platinum",
+    "days": [
+      "tue",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 1400
+  },
+  {
+    "id": "o28",
+    "merchant_id": "m19",
+    "title": "Free trainer session",
+    "type": "free_item",
+    "value": 0,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 4400
+  },
+  {
+    "id": "o29",
+    "merchant_id": "m07",
+    "title": "Buy 1 Get 1 coffee",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 2000
+  },
+  {
+    "id": "o30",
+    "merchant_id": "m14",
+    "title": "Buy 1 Get 1 on kurtas",
+    "type": "bogo",
+    "value": 50,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 6200
+  },
+  {
+    "id": "o31",
+    "merchant_id": "m04",
+    "title": "Buy 1 Get 1 main course",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "wed",
+      "sat"
+    ],
+    "typical_bill": 1500
+  },
+  {
+    "id": "o32",
+    "merchant_id": "m15",
+    "title": "20% off new arrivals",
+    "type": "percent_off",
+    "value": 20,
+    "tier": "platinum",
+    "days": [
+      "tue",
+      "wed",
+      "thu"
+    ],
+    "typical_bill": 5300
+  },
+  {
+    "id": "o33",
+    "merchant_id": "m15",
+    "title": "Free gift wrap + 15% off",
+    "type": "free_item",
+    "value": 15,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 4400
+  },
+  {
+    "id": "o34",
+    "merchant_id": "m01",
+    "title": "Buy 1 Get 1 main course",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 2800
+  },
+  {
+    "id": "o35",
+    "merchant_id": "m07",
+    "title": "BOGO chai + paratha",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 1400
+  },
+  {
+    "id": "o36",
+    "merchant_id": "m13",
+    "title": "30% off facial",
+    "type": "percent_off",
+    "value": 30,
+    "tier": "classic",
+    "days": [
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "typical_bill": 3000
+  },
+  {
+    "id": "o37",
+    "merchant_id": "m07",
+    "title": "25% off cakes",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 2400
+  },
+  {
+    "id": "o38",
+    "merchant_id": "m18",
+    "title": "Buy 1 Get 1 monthly pass",
+    "type": "bogo",
+    "value": 50,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "wed",
+      "thu",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 11900
+  },
+  {
+    "id": "o39",
+    "merchant_id": "m02",
+    "title": "Buy 1 Get 1 main course",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 3800
+  },
+  {
+    "id": "o40",
+    "merchant_id": "m08",
+    "title": "BOGO chai + paratha",
+    "type": "bogo",
+    "value": 50,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 1600
+  },
+  {
+    "id": "o41",
+    "merchant_id": "m19",
+    "title": "25% off quarterly plan",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 4000
+  },
+  {
+    "id": "o42",
+    "merchant_id": "m19",
+    "title": "25% off quarterly plan",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "gold",
+    "days": [
+      "wed",
+      "sun"
+    ],
+    "typical_bill": 2900
+  },
+  {
+    "id": "o43",
+    "merchant_id": "m08",
+    "title": "25% off cakes",
+    "type": "percent_off",
+    "value": 25,
+    "tier": "platinum",
+    "days": [
+      "tue",
+      "wed",
+      "sat"
+    ],
+    "typical_bill": 1200
+  },
+  {
+    "id": "o44",
+    "merchant_id": "m03",
+    "title": "Buy 1 Get 1 main course",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 3200
+  },
+  {
+    "id": "o45",
+    "merchant_id": "m09",
+    "title": "Free croissant with latte",
+    "type": "free_item",
+    "value": 0,
+    "tier": "gold",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 1000
+  },
+  {
+    "id": "o46",
+    "merchant_id": "m10",
+    "title": "Buy 1 Get 1 coffee",
+    "type": "bogo",
+    "value": 50,
+    "tier": "platinum",
+    "days": [
+      "wed",
+      "sat"
+    ],
+    "typical_bill": 600
+  },
+  {
+    "id": "o47",
+    "merchant_id": "m09",
+    "title": "Buy 1 Get 1 coffee",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 1200
+  },
+  {
+    "id": "o48",
+    "merchant_id": "m10",
+    "title": "Free croissant with latte",
+    "type": "free_item",
+    "value": 0,
+    "tier": "platinum",
+    "days": [
+      "tue",
+      "wed",
+      "thu",
+      "sat",
+      "sun"
+    ],
+    "typical_bill": 1100
+  },
+  {
+    "id": "o49",
+    "merchant_id": "m03",
+    "title": "BOGO BBQ platter",
+    "type": "bogo",
+    "value": 50,
+    "tier": "classic",
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "fri",
+      "sun"
+    ],
+    "typical_bill": 6100
+  },
+  {
+    "id": "o50",
+    "merchant_id": "m15",
+    "title": "Free gift wrap + 15% off",
+    "type": "free_item",
+    "value": 15,
+    "tier": "platinum",
+    "days": [
+      "mon",
+      "fri",
+      "sat"
+    ],
+    "typical_bill": 4500
+  }
+]

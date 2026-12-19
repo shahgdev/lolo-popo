@@ -1,0 +1,162 @@
+[
+  {
+    "id": "m01",
+    "name": "Butt Karahi",
+    "category": "restaurant",
+    "city": "Islamabad",
+    "area": "F-7",
+    "min_bill": 2000
+  },
+  {
+    "id": "m02",
+    "name": "Monal Grill",
+    "category": "restaurant",
+    "city": "Lahore",
+    "area": "Johar Town",
+    "min_bill": 3000
+  },
+  {
+    "id": "m03",
+    "name": "Kolachi Bites",
+    "category": "restaurant",
+    "city": "Lahore",
+    "area": "Gulberg",
+    "min_bill": 2500
+  },
+  {
+    "id": "m04",
+    "name": "Savour Pulao House",
+    "category": "restaurant",
+    "city": "Lahore",
+    "area": "DHA",
+    "min_bill": 1000
+  },
+  {
+    "id": "m05",
+    "name": "Sushi Do",
+    "category": "restaurant",
+    "city": "Islamabad",
+    "area": "F-7",
+    "min_bill": 4000
+  },
+  {
+    "id": "m06",
+    "name": "Chaaye Khana",
+    "category": "cafe",
+    "city": "Islamabad",
+    "area": "E-11",
+    "min_bill": 800
+  },
+  {
+    "id": "m07",
+    "name": "Gloria Jeans Corner",
+    "category": "cafe",
+    "city": "Lahore",
+    "area": "DHA",
+    "min_bill": 1000
+  },
+  {
+    "id": "m08",
+    "name": "Espresso Lane",
+    "category": "cafe",
+    "city": "Lahore",
+    "area": "Gulberg",
+    "min_bill": 700
+  },
+  {
+    "id": "m09",
+    "name": "Cakes & Bakes",
+    "category": "cafe",
+    "city": "Lahore",
+    "area": "DHA",
+    "min_bill": 600
+  },
+  {
+    "id": "m10",
+    "name": "Tehzeeb Bakers",
+    "category": "cafe",
+    "city": "Islamabad",
+    "area": "F-10",
+    "min_bill": 500
+  },
+  {
+    "id": "m11",
+    "name": "Toni & Guy Studio",
+    "category": "salon",
+    "city": "Islamabad",
+    "area": "E-11",
+    "min_bill": 2500
+  },
+  {
+    "id": "m12",
+    "name": "Nabila Lounge",
+    "category": "salon",
+    "city": "Lahore",
+    "area": "Model Town",
+    "min_bill": 3000
+  },
+  {
+    "id": "m13",
+    "name": "Hair Raiser",
+    "category": "salon",
+    "city": "Islamabad",
+    "area": "Blue Area",
+    "min_bill": 1500
+  },
+  {
+    "id": "m14",
+    "name": "Khaadi Outlet",
+    "category": "retail",
+    "city": "Lahore",
+    "area": "Gulberg",
+    "min_bill": 3000
+  },
+  {
+    "id": "m15",
+    "name": "Sapphire Store",
+    "category": "retail",
+    "city": "Islamabad",
+    "area": "E-11",
+    "min_bill": 3500
+  },
+  {
+    "id": "m16",
+    "name": "Bata Shoes",
+    "category": "retail",
+    "city": "Karachi",
+    "area": "Gulshan",
+    "min_bill": 2000
+  },
+  {
+    "id": "m17",
+    "name": "J. Fragrances",
+    "category": "retail",
+    "city": "Lahore",
+    "area": "Gulberg",
+    "min_bill": 2500
+  },
+  {
+    "id": "m18",
+    "name": "Shapes Gym",
+    "category": "fitness",
+    "city": "Karachi",
+    "area": "Clifton",
+    "min_bill": 5000
+  },
+  {
+    "id": "m19",
+    "name": "Yoga Ghar",
+    "category": "fitness",
+    "city": "Lahore",
+    "area": "Model Town",
+    "min_bill": 2000
+  },
+  {
+    "id": "m20",
+    "name": "Fit Zone",
+    "category": "fitness",
+    "city": "Lahore",
+    "area": "Johar Town",
+    "min_bill": 3000
+  }
+]

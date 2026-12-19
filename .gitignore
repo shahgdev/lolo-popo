@@ -1,0 +1,20 @@
+# secrets - never commit
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runtime data written by the app (regenerate with scripts/seed_data.py)
+data/runtime/
+uploads/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

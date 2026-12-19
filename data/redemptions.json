@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "r003",
+    "customer_id": "c22",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-09-21",
+    "bill": 2406,
+    "saved": 1203
+  },
+  {
+    "id": "r056",
+    "customer_id": "c09",
+    "offer_id": "o19",
+    "merchant_id": "m19",
+    "date": "2026-09-21",
+    "bill": 3681,
+    "saved": 920
+  },
+  {
+    "id": "r165",
+    "customer_id": "c18",
+    "offer_id": "o03",
+    "merchant_id": "m03",
+    "date": "2026-09-21",
+    "bill": 3021,
+    "saved": 604
+  },
+  {
+    "id": "r013",
+    "customer_id": "c21",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-09-22",
+    "bill": 4601,
+    "saved": 2300
+  },
+  {
+    "id": "r031",
+    "customer_id": "c11",
+    "offer_id": "o01",
+    "merchant_id": "m01",
+    "date": "2026-09-22",
+    "bill": 4732,
+    "saved": 946
+  },
+  {
+    "id": "r164",
+    "customer_id": "c02",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-09-22",
+    "bill": 9413,
+    "saved": 4706
+  },
+  {
+    "id": "r098",
+    "customer_id": "c26",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-09-23",
+    "bill": 1290,
+    "saved": 645
+  },
+  {
+    "id": "r152",
+    "customer_id": "c17",
+    "offer_id": "o37",
+    "merchant_id": "m07",
+    "date": "2026-09-23",
+    "bill": 3750,
+    "saved": 937
+  },
+  {
+    "id": "r220",
+    "customer_id": "c09",
+    "offer_id": "o43",
+    "merchant_id": "m08",
+    "date": "2026-09-23",
+    "bill": 1634,
+    "saved": 408
+  },
+  {
+    "id": "r042",
+    "customer_id": "c17",
+    "offer_id": "o03",
+    "merchant_id": "m03",
+    "date": "2026-09-24",
+    "bill": 2793,
+    "saved": 558
+  },
+  {
+    "id": "r043",
+    "customer_id": "c37",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-09-24",
+    "bill": 1872,
+    "saved": 936
+  },
+  {
+    "id": "r110",
+    "customer_id": "c10",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-09-24",
+    "bill": 15773,
+    "saved": 3943
+  },
+  {
+    "id": "r212",
+    "customer_id": "c25",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-09-24",
+    "bill": 1987,
+    "saved": 993
+  },
+  {
+    "id": "r278",
+    "customer_id": "c05",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-09-24",
+    "bill": 3053,
+    "saved": 1526
+  },
+  {
+    "id": "r120",
+    "customer_id": "c09",
+    "offer_id": "o25",
+    "merchant_id": "m01",
+    "date": "2026-09-25",
+    "bill": 2907,
+    "saved": 400
+  },
+  {
+    "id": "r254",
+    "customer_id": "c37",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-09-25",
+    "bill": 1329,
+    "saved": 664
+  },
+  {
+    "id": "r097",
+    "customer_id": "c19",
+    "offer_id": "o45",
+    "merchant_id": "m09",
+    "date": "2026-09-26",
+    "bill": 1036,
+    "saved": 400
+  },
+  {
+    "id": "r101",
+    "customer_id": "c13",
+    "offer_id": "o25",
+    "merchant_id": "m01",
+    "date": "2026-09-26",
+    "bill": 3355,
+    "saved": 400
+  },
+  {
+    "id": "r215",
+    "customer_id": "c25",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-09-26",
+    "bill": 1602,
+    "saved": 801
+  },
+  {
+    "id": "r073",
+    "customer_id": "c25",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-09-27",
+    "bill": 4454,
+    "saved": 2227
+  },
+  {
+    "id": "r195",
+    "customer_id": "c13",
+    "offer_id": "o18",
+    "merchant_id": "m18",
+    "date": "2026-09-27",
+    "bill": 8845,
+    "saved": 2211
+  },
+  {
+    "id": "r217",
+    "customer_id": "c10",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-09-27",
+    "bill": 1572,
+    "saved": 786
+  },
+  {
+    "id": "r243",
+    "customer_id": "c21",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-09-27",
+    "bill": 1029,
+    "saved": 514
+  },
+  {
+    "id": "r006",
+    "customer_id": "c36",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-09-28",
+    "bill": 6086,
+    "saved": 1825
+  },
+  {
+    "id": "r193",
+    "customer_id": "c23",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-09-28",
+    "bill": 14648,
+    "saved": 3662
+  },
+  {
+    "id": "r213",
+    "customer_id": "c39",
+    "offer_id": "o06",
+    "merchant_id": "m06",
+    "date": "2026-09-28",
+    "bill": 2147,
+    "saved": 1073
+  },
+  {
+    "id": "r266",
+    "customer_id": "c26",
+    "offer_id": "o45",
+    "merchant_id": "m09",
+    "date": "2026-09-28",
+    "bill": 1002,
+    "saved": 400
+  },
+  {
+    "id": "r299",
+    "customer_id": "c05",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-09-28",
+    "bill": 5207,
+    "saved": 2603
+  },
+  {
+    "id": "r113",
+    "customer_id": "c24",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-09-29",
+    "bill": 5704,
+    "saved": 1711
+  },
+  {
+    "id": "r116",
+    "customer_id": "c21",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-09-29",
+    "bill": 13972,
+    "saved": 3493
+  },
+  {
+    "id": "r145",
+    "customer_id": "c05",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-09-29",
+    "bill": 3366,
+    "saved": 1683
+  },
+  {
+    "id": "r185",
+    "customer_id": "c21",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-09-29",
+    "bill": 5034,
+    "saved": 1258
+  },
+  {
+    "id": "r034",
+    "customer_id": "c05",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-09-30",
+    "bill": 16314,
+    "saved": 4078
+  },
+  {
+    "id": "r054",
+    "customer_id": "c24",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-09-30",
+    "bill": 8571,
+    "saved": 4285
+  },
+  {
+    "id": "r057",
+    "customer_id": "c32",
+    "offer_id": "o08",
+    "merchant_id": "m08",
+    "date": "2026-09-30",
+    "bill": 1234,
+    "saved": 617
+  },
+  {
+    "id": "r080",
+    "customer_id": "c35",
+    "offer_id": "o38",
+    "merchant_id": "m18",
+    "date": "2026-09-30",
+    "bill": 18603,
+    "saved": 9301
+  },
+  {
+    "id": "r102",
+    "customer_id": "c09",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-09-30",
+    "bill": 3510,
+    "saved": 877
+  },
+  {
+    "id": "r196",
+    "customer_id": "c05",
+    "offer_id": "o19",
+    "merchant_id": "m19",
+    "date": "2026-09-30",
+    "bill": 4995,
+    "saved": 1248
+  },
+  {
+    "id": "r251",
+    "customer_id": "c32",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-09-30",
+    "bill": 4669,
+    "saved": 2334
+  },
+  {
+    "id": "r025",
+    "customer_id": "c36",
+    "offer_id": "o40",
+    "merchant_id": "m08",
+    "date": "2026-10-01",
+    "bill": 2056,
+    "saved": 1028
+  },
+  {
+    "id": "r187",
+    "customer_id": "c21",
+    "offer_id": "o17",
+    "merchant_id": "m17",
+    "date": "2026-10-01",
+    "bill": 5620,
+    "saved": 843
+  },
+  {
+    "id": "r198",
+    "customer_id": "c29",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-10-01",
+    "bill": 1577,
+    "saved": 788
+  },
+  {
+    "id": "r226",
+    "customer_id": "c33",
+    "offer_id": "o05",
+    "merchant_id": "m05",
+    "date": "2026-10-01",
+    "bill": 8774,
+    "saved": 4387
+  },
+  {
+    "id": "r122",
+    "customer_id": "c27",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-10-02",
+    "bill": 1026,
+    "saved": 513
+  },
+  {
+    "id": "r140",
+    "customer_id": "c29",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-10-02",
+    "bill": 3908,
+    "saved": 977
+  },
+  {
+    "id": "r041",
+    "customer_id": "c03",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-10-03",
+    "bill": 5550,
+    "saved": 1387
+  },
+  {
+    "id": "r147",
+    "customer_id": "c39",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-10-03",
+    "bill": 2325,
+    "saved": 1162
+  },
+  {
+    "id": "r274",
+    "customer_id": "c21",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-10-03",
+    "bill": 2090,
+    "saved": 1045
+  },
+  {
+    "id": "r279",
+    "customer_id": "c11",
+    "offer_id": "o03",
+    "merchant_id": "m03",
+    "date": "2026-10-03",
+    "bill": 2925,
+    "saved": 585
+  },
+  {
+    "id": "r040",
+    "customer_id": "c35",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-10-04",
+    "bill": 1380,
+    "saved": 690
+  },
+  {
+    "id": "r128",
+    "customer_id": "c06",
+    "offer_id": "o22",
+    "merchant_id": "m06",
+    "date": "2026-10-04",
+    "bill": 1838,
+    "saved": 459
+  },
+  {
+    "id": "r132",
+    "customer_id": "c22",
+    "offer_id": "o16",
+    "merchant_id": "m16",
+    "date": "2026-10-04",
+    "bill": 3434,
+    "saved": 1717
+  },
+  {
+    "id": "r067",
+    "customer_id": "c19",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-10-05",
+    "bill": 1246,
+    "saved": 623
+  },
+  {
+    "id": "r176",
+    "customer_id": "c08",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-10-05",
+    "bill": 2685,
+    "saved": 1342
+  },
+  {
+    "id": "r089",
+    "customer_id": "c40",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-10-06",
+    "bill": 12700,
+    "saved": 3175
+  },
+  {
+    "id": "r197",
+    "customer_id": "c32",
+    "offer_id": "o30",
+    "merchant_id": "m14",
+    "date": "2026-10-06",
+    "bill": 8702,
+    "saved": 4351
+  },
+  {
+    "id": "r216",
+    "customer_id": "c39",
+    "offer_id": "o16",
+    "merchant_id": "m16",
+    "date": "2026-10-06",
+    "bill": 2560,
+    "saved": 1280
+  },
+  {
+    "id": "r019",
+    "customer_id": "c32",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-10-07",
+    "bill": 2097,
+    "saved": 1048
+  },
+  {
+    "id": "r096",
+    "customer_id": "c16",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-10-07",
+    "bill": 3521,
+    "saved": 1760
+  },
+  {
+    "id": "r232",
+    "customer_id": "c13",
+    "offer_id": "o37",
+    "merchant_id": "m07",
+    "date": "2026-10-07",
+    "bill": 3222,
+    "saved": 805
+  },
+  {
+    "id": "r283",
+    "customer_id": "c24",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-10-07",
+    "bill": 4231,
+    "saved": 1269
+  },
+  {
+    "id": "r298",
+    "customer_id": "c34",
+    "offer_id": "o40",
+    "merchant_id": "m08",
+    "date": "2026-10-07",
+    "bill": 2264,
+    "saved": 1132
+  },
+  {
+    "id": "r023",
+    "customer_id": "c37",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-10-08",
+    "bill": 1289,
+    "saved": 644
+  },
+  {
+    "id": "r281",
+    "customer_id": "c24",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-10-08",
+    "bill": 1659,
+    "saved": 829
+  },
+  {
+    "id": "r115",
+    "customer_id": "c02",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-10-09",
+    "bill": 9195,
+    "saved": 4597
+  },
+  {
+    "id": "r155",
+    "customer_id": "c09",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-10-09",
+    "bill": 2543,
+    "saved": 762
+  },
+  {
+    "id": "r162",
+    "customer_id": "c37",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-10-09",
+    "bill": 15325,
+    "saved": 3831
+  },
+  {
+    "id": "r163",
+    "customer_id": "c40",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-10-09",
+    "bill": 8173,
+    "saved": 4086
+  },
+  {
+    "id": "r214",
+    "customer_id": "c22",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-10-09",
+    "bill": 1489,
+    "saved": 744
+  },
+  {
+    "id": "r286",
+    "customer_id": "c12",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-10-09",
+    "bill": 1457,
+    "saved": 728
+  },
+  {
+    "id": "r009",
+    "customer_id": "c20",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-10-10",
+    "bill": 1314,
+    "saved": 657
+  },
+  {
+    "id": "r010",
+    "customer_id": "c34",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-10-10",
+    "bill": 3421,
+    "saved": 1026
+  },
+  {
+    "id": "r055",
+    "customer_id": "c29",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-10-10",
+    "bill": 1347,
+    "saved": 673
+  },
+  {
+    "id": "r069",
+    "customer_id": "c35",
+    "offer_id": "o45",
+    "merchant_id": "m09",
+    "date": "2026-10-10",
+    "bill": 1076,
+    "saved": 400
+  },
+  {
+    "id": "r130",
+    "customer_id": "c09",
+    "offer_id": "o37",
+    "merchant_id": "m07",
+    "date": "2026-10-10",
+    "bill": 2313,
+    "saved": 578
+  },
+  {
+    "id": "r035",
+    "customer_id": "c38",
+    "offer_id": "o22",
+    "merchant_id": "m06",
+    "date": "2026-10-11",
+    "bill": 1596,
+    "saved": 399
+  },
+  {
+    "id": "r052",
+    "customer_id": "c33",
+    "offer_id": "o01",
+    "merchant_id": "m01",
+    "date": "2026-10-11",
+    "bill": 5569,
+    "saved": 1113
+  },
+  {
+    "id": "r119",
+    "customer_id": "c32",
+    "offer_id": "o08",
+    "merchant_id": "m08",
+    "date": "2026-10-12",
+    "bill": 1316,
+    "saved": 658
+  },
+  {
+    "id": "r168",
+    "customer_id": "c10",
+    "offer_id": "o06",
+    "merchant_id": "m06",
+    "date": "2026-10-13",
+    "bill": 1310,
+    "saved": 655
+  },
+  {
+    "id": "r189",
+    "customer_id": "c16",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-10-13",
+    "bill": 1779,
+    "saved": 889
+  },
+  {
+    "id": "r210",
+    "customer_id": "c16",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-10-13",
+    "bill": 4778,
+    "saved": 1433
+  },
+  {
+    "id": "r053",
+    "customer_id": "c30",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-10-14",
+    "bill": 1180,
+    "saved": 590
+  },
+  {
+    "id": "r300",
+    "customer_id": "c05",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-10-14",
+    "bill": 3517,
+    "saved": 1055
+  },
+  {
+    "id": "r064",
+    "customer_id": "c25",
+    "offer_id": "o22",
+    "merchant_id": "m06",
+    "date": "2026-10-15",
+    "bill": 2152,
+    "saved": 538
+  },
+  {
+    "id": "r265",
+    "customer_id": "c03",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-10-15",
+    "bill": 4330,
+    "saved": 2165
+  },
+  {
+    "id": "r039",
+    "customer_id": "c20",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-10-16",
+    "bill": 4351,
+    "saved": 2175
+  },
+  {
+    "id": "r256",
+    "customer_id": "c34",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-10-16",
+    "bill": 8717,
+    "saved": 4358
+  },
+  {
+    "id": "r270",
+    "customer_id": "c22",
+    "offer_id": "o18",
+    "merchant_id": "m18",
+    "date": "2026-10-17",
+    "bill": 8259,
+    "saved": 2064
+  },
+  {
+    "id": "r294",
+    "customer_id": "c13",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-10-17",
+    "bill": 7222,
+    "saved": 1444
+  },
+  {
+    "id": "r005",
+    "customer_id": "c06",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-10-18",
+    "bill": 14586,
+    "saved": 3646
+  },
+  {
+    "id": "r046",
+    "customer_id": "c12",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-10-18",
+    "bill": 5231,
+    "saved": 1307
+  },
+  {
+    "id": "r223",
+    "customer_id": "c12",
+    "offer_id": "o22",
+    "merchant_id": "m06",
+    "date": "2026-10-18",
+    "bill": 1502,
+    "saved": 375
+  },
+  {
+    "id": "r288",
+    "customer_id": "c14",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-10-18",
+    "bill": 6273,
+    "saved": 3136
+  },
+  {
+    "id": "r014",
+    "customer_id": "c12",
+    "offer_id": "o19",
+    "merchant_id": "m19",
+    "date": "2026-10-19",
+    "bill": 3113,
+    "saved": 778
+  },
+  {
+    "id": "r021",
+    "customer_id": "c12",
+    "offer_id": "o06",
+    "merchant_id": "m06",
+    "date": "2026-10-19",
+    "bill": 1502,
+    "saved": 751
+  },
+  {
+    "id": "r062",
+    "customer_id": "c33",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-10-19",
+    "bill": 1811,
+    "saved": 905
+  },
+  {
+    "id": "r262",
+    "customer_id": "c12",
+    "offer_id": "o44",
+    "merchant_id": "m03",
+    "date": "2026-10-19",
+    "bill": 5070,
+    "saved": 2535
+  },
+  {
+    "id": "r297",
+    "customer_id": "c05",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-10-19",
+    "bill": 1789,
+    "saved": 894
+  },
+  {
+    "id": "r072",
+    "customer_id": "c27",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-10-20",
+    "bill": 1476,
+    "saved": 738
+  },
+  {
+    "id": "r114",
+    "customer_id": "c24",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-10-20",
+    "bill": 937,
+    "saved": 468
+  },
+  {
+    "id": "r138",
+    "customer_id": "c34",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-10-20",
+    "bill": 4608,
+    "saved": 2304
+  },
+  {
+    "id": "r231",
+    "customer_id": "c15",
+    "offer_id": "o44",
+    "merchant_id": "m03",
+    "date": "2026-10-20",
+    "bill": 3172,
+    "saved": 1586
+  },
+  {
+    "id": "r245",
+    "customer_id": "c31",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-10-20",
+    "bill": 4643,
+    "saved": 2321
+  },
+  {
+    "id": "r257",
+    "customer_id": "c36",
+    "offer_id": "o03",
+    "merchant_id": "m03",
+    "date": "2026-10-20",
+    "bill": 3559,
+    "saved": 711
+  },
+  {
+    "id": "r038",
+    "customer_id": "c39",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-10-21",
+    "bill": 2302,
+    "saved": 1151
+  },
+  {
+    "id": "r091",
+    "customer_id": "c30",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-10-21",
+    "bill": 6000,
+    "saved": 1800
+  },
+  {
+    "id": "r204",
+    "customer_id": "c40",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-10-21",
+    "bill": 7354,
+    "saved": 3677
+  },
+  {
+    "id": "r033",
+    "customer_id": "c19",
+    "offer_id": "o46",
+    "merchant_id": "m10",
+    "date": "2026-10-22",
+    "bill": 615,
+    "saved": 307
+  },
+  {
+    "id": "r112",
+    "customer_id": "c01",
+    "offer_id": "o25",
+    "merchant_id": "m01",
+    "date": "2026-10-22",
+    "bill": 3073,
+    "saved": 400
+  },
+  {
+    "id": "r127",
+    "customer_id": "c13",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-10-22",
+    "bill": 5145,
+    "saved": 2572
+  },
+  {
+    "id": "r263",
+    "customer_id": "c12",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-10-22",
+    "bill": 6208,
+    "saved": 1241
+  },
+  {
+    "id": "r068",
+    "customer_id": "c38",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-10-23",
+    "bill": 5670,
+    "saved": 2835
+  },
+  {
+    "id": "r230",
+    "customer_id": "c29",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-10-23",
+    "bill": 6270,
+    "saved": 3135
+  },
+  {
+    "id": "r287",
+    "customer_id": "c08",
+    "offer_id": "o25",
+    "merchant_id": "m01",
+    "date": "2026-10-23",
+    "bill": 3549,
+    "saved": 400
+  },
+  {
+    "id": "r026",
+    "customer_id": "c15",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-10-24",
+    "bill": 4417,
+    "saved": 1104
+  },
+  {
+    "id": "r075",
+    "customer_id": "c33",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-10-24",
+    "bill": 2094,
+    "saved": 1047
+  },
+  {
+    "id": "r143",
+    "customer_id": "c07",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-10-24",
+    "bill": 5205,
+    "saved": 2602
+  },
+  {
+    "id": "r290",
+    "customer_id": "c29",
+    "offer_id": "o19",
+    "merchant_id": "m19",
+    "date": "2026-10-24",
+    "bill": 4860,
+    "saved": 1215
+  },
+  {
+    "id": "r175",
+    "customer_id": "c14",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-10-25",
+    "bill": 3564,
+    "saved": 891
+  },
+  {
+    "id": "r181",
+    "customer_id": "c08",
+    "offer_id": "o01",
+    "merchant_id": "m01",
+    "date": "2026-10-25",
+    "bill": 5031,
+    "saved": 1006
+  },
+  {
+    "id": "r142",
+    "customer_id": "c04",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-10-26",
+    "bill": 2216,
+    "saved": 1108
+  },
+  {
+    "id": "r157",
+    "customer_id": "c23",
+    "offer_id": "o43",
+    "merchant_id": "m08",
+    "date": "2026-10-26",
+    "bill": 1863,
+    "saved": 465
+  },
+  {
+    "id": "r173",
+    "customer_id": "c06",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-10-26",
+    "bill": 5195,
+    "saved": 1558
+  },
+  {
+    "id": "r221",
+    "customer_id": "c34",
+    "offer_id": "o09",
+    "merchant_id": "m09",
+    "date": "2026-10-26",
+    "bill": 1580,
+    "saved": 790
+  },
+  {
+    "id": "r065",
+    "customer_id": "c09",
+    "offer_id": "o05",
+    "merchant_id": "m05",
+    "date": "2026-10-27",
+    "bill": 6738,
+    "saved": 3369
+  },
+  {
+    "id": "r137",
+    "customer_id": "c17",
+    "offer_id": "o06",
+    "merchant_id": "m06",
+    "date": "2026-10-27",
+    "bill": 1352,
+    "saved": 676
+  },
+  {
+    "id": "r240",
+    "customer_id": "c29",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-10-27",
+    "bill": 2316,
+    "saved": 1158
+  },
+  {
+    "id": "r156",
+    "customer_id": "c36",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-10-28",
+    "bill": 1870,
+    "saved": 935
+  },
+  {
+    "id": "r049",
+    "customer_id": "c27",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-10-29",
+    "bill": 3916,
+    "saved": 1958
+  },
+  {
+    "id": "r051",
+    "customer_id": "c17",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-10-29",
+    "bill": 2499,
+    "saved": 1249
+  },
+  {
+    "id": "r150",
+    "customer_id": "c27",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-10-29",
+    "bill": 2923,
+    "saved": 1461
+  },
+  {
+    "id": "r111",
+    "customer_id": "c26",
+    "offer_id": "o37",
+    "merchant_id": "m07",
+    "date": "2026-10-30",
+    "bill": 2093,
+    "saved": 523
+  },
+  {
+    "id": "r269",
+    "customer_id": "c28",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-10-31",
+    "bill": 2231,
+    "saved": 1115
+  },
+  {
+    "id": "r088",
+    "customer_id": "c11",
+    "offer_id": "o18",
+    "merchant_id": "m18",
+    "date": "2026-11-01",
+    "bill": 5955,
+    "saved": 1488
+  },
+  {
+    "id": "r146",
+    "customer_id": "c38",
+    "offer_id": "o44",
+    "merchant_id": "m03",
+    "date": "2026-11-01",
+    "bill": 4383,
+    "saved": 2191
+  },
+  {
+    "id": "r233",
+    "customer_id": "c29",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-11-01",
+    "bill": 4246,
+    "saved": 1273
+  },
+  {
+    "id": "r123",
+    "customer_id": "c27",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-11-02",
+    "bill": 3717,
+    "saved": 1115
+  },
+  {
+    "id": "r125",
+    "customer_id": "c24",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-11-02",
+    "bill": 1109,
+    "saved": 554
+  },
+  {
+    "id": "r154",
+    "customer_id": "c06",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-11-02",
+    "bill": 1228,
+    "saved": 614
+  },
+  {
+    "id": "r268",
+    "customer_id": "c22",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-11-02",
+    "bill": 1439,
+    "saved": 719
+  },
+  {
+    "id": "r282",
+    "customer_id": "c03",
+    "offer_id": "o16",
+    "merchant_id": "m16",
+    "date": "2026-11-02",
+    "bill": 3223,
+    "saved": 1611
+  },
+  {
+    "id": "r295",
+    "customer_id": "c02",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-11-02",
+    "bill": 1864,
+    "saved": 932
+  },
+  {
+    "id": "r106",
+    "customer_id": "c13",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-11-03",
+    "bill": 10433,
+    "saved": 2086
+  },
+  {
+    "id": "r135",
+    "customer_id": "c08",
+    "offer_id": "o03",
+    "merchant_id": "m03",
+    "date": "2026-11-04",
+    "bill": 2897,
+    "saved": 579
+  },
+  {
+    "id": "r158",
+    "customer_id": "c04",
+    "offer_id": "o19",
+    "merchant_id": "m19",
+    "date": "2026-11-04",
+    "bill": 4097,
+    "saved": 1024
+  },
+  {
+    "id": "r276",
+    "customer_id": "c29",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-11-04",
+    "bill": 1934,
+    "saved": 967
+  },
+  {
+    "id": "r160",
+    "customer_id": "c31",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-11-05",
+    "bill": 15664,
+    "saved": 3916
+  },
+  {
+    "id": "r259",
+    "customer_id": "c02",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-11-05",
+    "bill": 2146,
+    "saved": 1073
+  },
+  {
+    "id": "r275",
+    "customer_id": "c28",
+    "offer_id": "o11",
+    "merchant_id": "m11",
+    "date": "2026-11-05",
+    "bill": 6488,
+    "saved": 400
+  },
+  {
+    "id": "r020",
+    "customer_id": "c19",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-11-06",
+    "bill": 1774,
+    "saved": 887
+  },
+  {
+    "id": "r169",
+    "customer_id": "c14",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-11-06",
+    "bill": 3180,
+    "saved": 1590
+  },
+  {
+    "id": "r190",
+    "customer_id": "c06",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-11-06",
+    "bill": 4189,
+    "saved": 2094
+  },
+  {
+    "id": "r208",
+    "customer_id": "c29",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-11-06",
+    "bill": 1014,
+    "saved": 507
+  },
+  {
+    "id": "r261",
+    "customer_id": "c09",
+    "offer_id": "o03",
+    "merchant_id": "m03",
+    "date": "2026-11-06",
+    "bill": 3461,
+    "saved": 692
+  },
+  {
+    "id": "r047",
+    "customer_id": "c06",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-11-07",
+    "bill": 4097,
+    "saved": 2048
+  },
+  {
+    "id": "r048",
+    "customer_id": "c21",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-11-07",
+    "bill": 1040,
+    "saved": 520
+  },
+  {
+    "id": "r079",
+    "customer_id": "c22",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-11-07",
+    "bill": 5015,
+    "saved": 2507
+  },
+  {
+    "id": "r219",
+    "customer_id": "c20",
+    "offer_id": "o44",
+    "merchant_id": "m03",
+    "date": "2026-11-07",
+    "bill": 3524,
+    "saved": 1762
+  },
+  {
+    "id": "r260",
+    "customer_id": "c16",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-11-07",
+    "bill": 992,
+    "saved": 496
+  },
+  {
+    "id": "r001",
+    "customer_id": "c25",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-11-08",
+    "bill": 1645,
+    "saved": 822
+  },
+  {
+    "id": "r070",
+    "customer_id": "c35",
+    "offer_id": "o38",
+    "merchant_id": "m18",
+    "date": "2026-11-08",
+    "bill": 13854,
+    "saved": 6927
+  },
+  {
+    "id": "r170",
+    "customer_id": "c11",
+    "offer_id": "o37",
+    "merchant_id": "m07",
+    "date": "2026-11-08",
+    "bill": 2518,
+    "saved": 629
+  },
+  {
+    "id": "r180",
+    "customer_id": "c09",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-11-08",
+    "bill": 6126,
+    "saved": 3063
+  },
+  {
+    "id": "r206",
+    "customer_id": "c29",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-11-08",
+    "bill": 1585,
+    "saved": 792
+  },
+  {
+    "id": "r050",
+    "customer_id": "c36",
+    "offer_id": "o05",
+    "merchant_id": "m05",
+    "date": "2026-11-09",
+    "bill": 7681,
+    "saved": 3840
+  },
+  {
+    "id": "r151",
+    "customer_id": "c27",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-11-09",
+    "bill": 735,
+    "saved": 367
+  },
+  {
+    "id": "r284",
+    "customer_id": "c09",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-11-09",
+    "bill": 3061,
+    "saved": 1530
+  },
+  {
+    "id": "r027",
+    "customer_id": "c20",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-11-10",
+    "bill": 1910,
+    "saved": 955
+  },
+  {
+    "id": "r037",
+    "customer_id": "c05",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-11-10",
+    "bill": 1305,
+    "saved": 652
+  },
+  {
+    "id": "r058",
+    "customer_id": "c39",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-11-10",
+    "bill": 6155,
+    "saved": 1846
+  },
+  {
+    "id": "r222",
+    "customer_id": "c33",
+    "offer_id": "o37",
+    "merchant_id": "m07",
+    "date": "2026-11-10",
+    "bill": 1955,
+    "saved": 488
+  },
+  {
+    "id": "r016",
+    "customer_id": "c19",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-11-11",
+    "bill": 7947,
+    "saved": 1589
+  },
+  {
+    "id": "r093",
+    "customer_id": "c29",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-11-11",
+    "bill": 2385,
+    "saved": 1192
+  },
+  {
+    "id": "r094",
+    "customer_id": "c28",
+    "offer_id": "o45",
+    "merchant_id": "m09",
+    "date": "2026-11-11",
+    "bill": 1000,
+    "saved": 400
+  },
+  {
+    "id": "r118",
+    "customer_id": "c09",
+    "offer_id": "o03",
+    "merchant_id": "m03",
+    "date": "2026-11-11",
+    "bill": 4982,
+    "saved": 996
+  },
+  {
+    "id": "r061",
+    "customer_id": "c10",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-11-12",
+    "bill": 5875,
+    "saved": 2937
+  },
+  {
+    "id": "r085",
+    "customer_id": "c03",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-11-12",
+    "bill": 4023,
+    "saved": 2011
+  },
+  {
+    "id": "r108",
+    "customer_id": "c17",
+    "offer_id": "o45",
+    "merchant_id": "m09",
+    "date": "2026-11-12",
+    "bill": 1573,
+    "saved": 400
+  },
+  {
+    "id": "r252",
+    "customer_id": "c33",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-11-12",
+    "bill": 6186,
+    "saved": 1855
+  },
+  {
+    "id": "r099",
+    "customer_id": "c04",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-11-13",
+    "bill": 5305,
+    "saved": 2652
+  },
+  {
+    "id": "r211",
+    "customer_id": "c34",
+    "offer_id": "o17",
+    "merchant_id": "m17",
+    "date": "2026-11-13",
+    "bill": 4255,
+    "saved": 638
+  },
+  {
+    "id": "r244",
+    "customer_id": "c22",
+    "offer_id": "o16",
+    "merchant_id": "m16",
+    "date": "2026-11-13",
+    "bill": 2184,
+    "saved": 1092
+  },
+  {
+    "id": "r248",
+    "customer_id": "c36",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-11-13",
+    "bill": 3555,
+    "saved": 888
+  },
+  {
+    "id": "r045",
+    "customer_id": "c31",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-11-14",
+    "bill": 5284,
+    "saved": 1321
+  },
+  {
+    "id": "r126",
+    "customer_id": "c35",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-11-14",
+    "bill": 2545,
+    "saved": 763
+  },
+  {
+    "id": "r161",
+    "customer_id": "c36",
+    "offer_id": "o37",
+    "merchant_id": "m07",
+    "date": "2026-11-14",
+    "bill": 2140,
+    "saved": 535
+  },
+  {
+    "id": "r200",
+    "customer_id": "c31",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-11-14",
+    "bill": 3915,
+    "saved": 1174
+  },
+  {
+    "id": "r011",
+    "customer_id": "c22",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-11-15",
+    "bill": 4086,
+    "saved": 1225
+  },
+  {
+    "id": "r174",
+    "customer_id": "c32",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-11-15",
+    "bill": 4383,
+    "saved": 2191
+  },
+  {
+    "id": "r002",
+    "customer_id": "c12",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-11-16",
+    "bill": 1163,
+    "saved": 581
+  },
+  {
+    "id": "r078",
+    "customer_id": "c05",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-11-16",
+    "bill": 5415,
+    "saved": 2707
+  },
+  {
+    "id": "r090",
+    "customer_id": "c10",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-11-17",
+    "bill": 12390,
+    "saved": 3097
+  },
+  {
+    "id": "r194",
+    "customer_id": "c10",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-11-17",
+    "bill": 9351,
+    "saved": 2337
+  },
+  {
+    "id": "r258",
+    "customer_id": "c03",
+    "offer_id": "o38",
+    "merchant_id": "m18",
+    "date": "2026-11-17",
+    "bill": 18859,
+    "saved": 9429
+  },
+  {
+    "id": "r008",
+    "customer_id": "c19",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-11-18",
+    "bill": 8201,
+    "saved": 1640
+  },
+  {
+    "id": "r086",
+    "customer_id": "c23",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-11-18",
+    "bill": 5150,
+    "saved": 1545
+  },
+  {
+    "id": "r129",
+    "customer_id": "c02",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-11-18",
+    "bill": 2001,
+    "saved": 1000
+  },
+  {
+    "id": "r124",
+    "customer_id": "c14",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-11-19",
+    "bill": 3467,
+    "saved": 1040
+  },
+  {
+    "id": "r229",
+    "customer_id": "c27",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-11-19",
+    "bill": 2011,
+    "saved": 1005
+  },
+  {
+    "id": "r241",
+    "customer_id": "c04",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-11-19",
+    "bill": 1922,
+    "saved": 961
+  },
+  {
+    "id": "r249",
+    "customer_id": "c16",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-11-19",
+    "bill": 1435,
+    "saved": 717
+  },
+  {
+    "id": "r253",
+    "customer_id": "c28",
+    "offer_id": "o01",
+    "merchant_id": "m01",
+    "date": "2026-11-19",
+    "bill": 5425,
+    "saved": 1085
+  },
+  {
+    "id": "r280",
+    "customer_id": "c29",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-11-19",
+    "bill": 1261,
+    "saved": 630
+  },
+  {
+    "id": "r032",
+    "customer_id": "c39",
+    "offer_id": "o45",
+    "merchant_id": "m09",
+    "date": "2026-11-20",
+    "bill": 1033,
+    "saved": 400
+  },
+  {
+    "id": "r071",
+    "customer_id": "c13",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-11-20",
+    "bill": 5658,
+    "saved": 1697
+  },
+  {
+    "id": "r131",
+    "customer_id": "c14",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-11-20",
+    "bill": 1167,
+    "saved": 583
+  },
+  {
+    "id": "r149",
+    "customer_id": "c36",
+    "offer_id": "o22",
+    "merchant_id": "m06",
+    "date": "2026-11-20",
+    "bill": 1601,
+    "saved": 400
+  },
+  {
+    "id": "r182",
+    "customer_id": "c12",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-11-20",
+    "bill": 8060,
+    "saved": 1612
+  },
+  {
+    "id": "r100",
+    "customer_id": "c15",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-11-21",
+    "bill": 8793,
+    "saved": 4396
+  },
+  {
+    "id": "r239",
+    "customer_id": "c28",
+    "offer_id": "o06",
+    "merchant_id": "m06",
+    "date": "2026-11-21",
+    "bill": 2335,
+    "saved": 1167
+  },
+  {
+    "id": "r179",
+    "customer_id": "c01",
+    "offer_id": "o22",
+    "merchant_id": "m06",
+    "date": "2026-11-22",
+    "bill": 1457,
+    "saved": 364
+  },
+  {
+    "id": "r234",
+    "customer_id": "c33",
+    "offer_id": "o40",
+    "merchant_id": "m08",
+    "date": "2026-11-24",
+    "bill": 2516,
+    "saved": 1258
+  },
+  {
+    "id": "r264",
+    "customer_id": "c03",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-11-24",
+    "bill": 1922,
+    "saved": 961
+  },
+  {
+    "id": "r004",
+    "customer_id": "c18",
+    "offer_id": "o01",
+    "merchant_id": "m01",
+    "date": "2026-11-25",
+    "bill": 5095,
+    "saved": 1019
+  },
+  {
+    "id": "r012",
+    "customer_id": "c20",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-11-25",
+    "bill": 4429,
+    "saved": 1328
+  },
+  {
+    "id": "r015",
+    "customer_id": "c18",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-11-25",
+    "bill": 3168,
+    "saved": 1584
+  },
+  {
+    "id": "r192",
+    "customer_id": "c33",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-11-25",
+    "bill": 4040,
+    "saved": 2020
+  },
+  {
+    "id": "r087",
+    "customer_id": "c34",
+    "offer_id": "o40",
+    "merchant_id": "m08",
+    "date": "2026-11-26",
+    "bill": 2004,
+    "saved": 1002
+  },
+  {
+    "id": "r166",
+    "customer_id": "c20",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-11-26",
+    "bill": 2161,
+    "saved": 1080
+  },
+  {
+    "id": "r272",
+    "customer_id": "c28",
+    "offer_id": "o06",
+    "merchant_id": "m06",
+    "date": "2026-11-26",
+    "bill": 1716,
+    "saved": 858
+  },
+  {
+    "id": "r044",
+    "customer_id": "c18",
+    "offer_id": "o05",
+    "merchant_id": "m05",
+    "date": "2026-11-27",
+    "bill": 9309,
+    "saved": 4654
+  },
+  {
+    "id": "r105",
+    "customer_id": "c19",
+    "offer_id": "o21",
+    "merchant_id": "m18",
+    "date": "2026-11-27",
+    "bill": 14259,
+    "saved": 7129
+  },
+  {
+    "id": "r134",
+    "customer_id": "c09",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-11-27",
+    "bill": 1400,
+    "saved": 700
+  },
+  {
+    "id": "r136",
+    "customer_id": "c16",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-11-27",
+    "bill": 1270,
+    "saved": 635
+  },
+  {
+    "id": "r107",
+    "customer_id": "c34",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-11-28",
+    "bill": 9337,
+    "saved": 4668
+  },
+  {
+    "id": "r227",
+    "customer_id": "c09",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-11-29",
+    "bill": 4185,
+    "saved": 2092
+  },
+  {
+    "id": "r237",
+    "customer_id": "c34",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-11-29",
+    "bill": 3392,
+    "saved": 1696
+  },
+  {
+    "id": "r292",
+    "customer_id": "c36",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-11-29",
+    "bill": 3026,
+    "saved": 1513
+  },
+  {
+    "id": "r077",
+    "customer_id": "c10",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-11-30",
+    "bill": 2095,
+    "saved": 1047
+  },
+  {
+    "id": "r121",
+    "customer_id": "c35",
+    "offer_id": "o40",
+    "merchant_id": "m08",
+    "date": "2026-11-30",
+    "bill": 2031,
+    "saved": 1015
+  },
+  {
+    "id": "r159",
+    "customer_id": "c07",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-11-30",
+    "bill": 1447,
+    "saved": 723
+  },
+  {
+    "id": "r224",
+    "customer_id": "c13",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-11-30",
+    "bill": 16959,
+    "saved": 4239
+  },
+  {
+    "id": "r247",
+    "customer_id": "c02",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-11-30",
+    "bill": 4376,
+    "saved": 1312
+  },
+  {
+    "id": "r036",
+    "customer_id": "c15",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-12-01",
+    "bill": 5038,
+    "saved": 2519
+  },
+  {
+    "id": "r063",
+    "customer_id": "c31",
+    "offer_id": "o23",
+    "merchant_id": "m18",
+    "date": "2026-12-01",
+    "bill": 12353,
+    "saved": 3088
+  },
+  {
+    "id": "r133",
+    "customer_id": "c01",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-12-01",
+    "bill": 2378,
+    "saved": 1189
+  },
+  {
+    "id": "r144",
+    "customer_id": "c05",
+    "offer_id": "o09",
+    "merchant_id": "m09",
+    "date": "2026-12-01",
+    "bill": 1269,
+    "saved": 634
+  },
+  {
+    "id": "r238",
+    "customer_id": "c18",
+    "offer_id": "o42",
+    "merchant_id": "m19",
+    "date": "2026-12-01",
+    "bill": 4420,
+    "saved": 1105
+  },
+  {
+    "id": "r018",
+    "customer_id": "c36",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-12-03",
+    "bill": 2715,
+    "saved": 1357
+  },
+  {
+    "id": "r074",
+    "customer_id": "c10",
+    "offer_id": "o39",
+    "merchant_id": "m02",
+    "date": "2026-12-03",
+    "bill": 5973,
+    "saved": 2986
+  },
+  {
+    "id": "r024",
+    "customer_id": "c20",
+    "offer_id": "o09",
+    "merchant_id": "m09",
+    "date": "2026-12-04",
+    "bill": 1914,
+    "saved": 957
+  },
+  {
+    "id": "r060",
+    "customer_id": "c15",
+    "offer_id": "o10",
+    "merchant_id": "m10",
+    "date": "2026-12-04",
+    "bill": 818,
+    "saved": 409
+  },
+  {
+    "id": "r293",
+    "customer_id": "c12",
+    "offer_id": "o37",
+    "merchant_id": "m07",
+    "date": "2026-12-04",
+    "bill": 2896,
+    "saved": 724
+  },
+  {
+    "id": "r117",
+    "customer_id": "c30",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-12-05",
+    "bill": 2111,
+    "saved": 1055
+  },
+  {
+    "id": "r148",
+    "customer_id": "c28",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-12-05",
+    "bill": 2008,
+    "saved": 1004
+  },
+  {
+    "id": "r250",
+    "customer_id": "c27",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-12-05",
+    "bill": 7110,
+    "saved": 3555
+  },
+  {
+    "id": "r095",
+    "customer_id": "c13",
+    "offer_id": "o38",
+    "merchant_id": "m18",
+    "date": "2026-12-06",
+    "bill": 17643,
+    "saved": 8821
+  },
+  {
+    "id": "r139",
+    "customer_id": "c29",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-12-06",
+    "bill": 1815,
+    "saved": 907
+  },
+  {
+    "id": "r188",
+    "customer_id": "c30",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-12-06",
+    "bill": 1305,
+    "saved": 652
+  },
+  {
+    "id": "r236",
+    "customer_id": "c31",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-12-06",
+    "bill": 1865,
+    "saved": 932
+  },
+  {
+    "id": "r028",
+    "customer_id": "c37",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-12-07",
+    "bill": 5173,
+    "saved": 2586
+  },
+  {
+    "id": "r083",
+    "customer_id": "c28",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-12-07",
+    "bill": 1971,
+    "saved": 985
+  },
+  {
+    "id": "r225",
+    "customer_id": "c05",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-12-07",
+    "bill": 2360,
+    "saved": 1180
+  },
+  {
+    "id": "r007",
+    "customer_id": "c32",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-12-08",
+    "bill": 2868,
+    "saved": 1434
+  },
+  {
+    "id": "r059",
+    "customer_id": "c36",
+    "offer_id": "o01",
+    "merchant_id": "m01",
+    "date": "2026-12-08",
+    "bill": 5215,
+    "saved": 1043
+  },
+  {
+    "id": "r082",
+    "customer_id": "c16",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-12-08",
+    "bill": 2556,
+    "saved": 1278
+  },
+  {
+    "id": "r104",
+    "customer_id": "c38",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-12-08",
+    "bill": 2078,
+    "saved": 1039
+  },
+  {
+    "id": "r203",
+    "customer_id": "c24",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-12-08",
+    "bill": 1378,
+    "saved": 689
+  },
+  {
+    "id": "r296",
+    "customer_id": "c30",
+    "offer_id": "o44",
+    "merchant_id": "m03",
+    "date": "2026-12-08",
+    "bill": 2892,
+    "saved": 1446
+  },
+  {
+    "id": "r029",
+    "customer_id": "c14",
+    "offer_id": "o22",
+    "merchant_id": "m06",
+    "date": "2026-12-09",
+    "bill": 1416,
+    "saved": 354
+  },
+  {
+    "id": "r153",
+    "customer_id": "c31",
+    "offer_id": "o09",
+    "merchant_id": "m09",
+    "date": "2026-12-09",
+    "bill": 1047,
+    "saved": 523
+  },
+  {
+    "id": "r218",
+    "customer_id": "c26",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-12-09",
+    "bill": 9315,
+    "saved": 1863
+  },
+  {
+    "id": "r246",
+    "customer_id": "c29",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-12-09",
+    "bill": 4905,
+    "saved": 2452
+  },
+  {
+    "id": "r271",
+    "customer_id": "c24",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-12-09",
+    "bill": 4053,
+    "saved": 1013
+  },
+  {
+    "id": "r273",
+    "customer_id": "c35",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-12-09",
+    "bill": 2113,
+    "saved": 1056
+  },
+  {
+    "id": "r022",
+    "customer_id": "c08",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-12-10",
+    "bill": 1568,
+    "saved": 784
+  },
+  {
+    "id": "r030",
+    "customer_id": "c11",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-12-10",
+    "bill": 4225,
+    "saved": 1267
+  },
+  {
+    "id": "r092",
+    "customer_id": "c19",
+    "offer_id": "o44",
+    "merchant_id": "m03",
+    "date": "2026-12-10",
+    "bill": 3959,
+    "saved": 1979
+  },
+  {
+    "id": "r109",
+    "customer_id": "c22",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-12-10",
+    "bill": 3876,
+    "saved": 1938
+  },
+  {
+    "id": "r184",
+    "customer_id": "c28",
+    "offer_id": "o02",
+    "merchant_id": "m02",
+    "date": "2026-12-10",
+    "bill": 6656,
+    "saved": 3328
+  },
+  {
+    "id": "r191",
+    "customer_id": "c15",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-12-10",
+    "bill": 2846,
+    "saved": 1423
+  },
+  {
+    "id": "r201",
+    "customer_id": "c38",
+    "offer_id": "o07",
+    "merchant_id": "m07",
+    "date": "2026-12-10",
+    "bill": 1514,
+    "saved": 757
+  },
+  {
+    "id": "r289",
+    "customer_id": "c13",
+    "offer_id": "o13",
+    "merchant_id": "m13",
+    "date": "2026-12-10",
+    "bill": 2998,
+    "saved": 1499
+  },
+  {
+    "id": "r081",
+    "customer_id": "c32",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-12-11",
+    "bill": 1160,
+    "saved": 580
+  },
+  {
+    "id": "r167",
+    "customer_id": "c10",
+    "offer_id": "o47",
+    "merchant_id": "m09",
+    "date": "2026-12-11",
+    "bill": 1591,
+    "saved": 795
+  },
+  {
+    "id": "r199",
+    "customer_id": "c21",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-12-11",
+    "bill": 2578,
+    "saved": 1289
+  },
+  {
+    "id": "r255",
+    "customer_id": "c06",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-12-11",
+    "bill": 6318,
+    "saved": 1579
+  },
+  {
+    "id": "r291",
+    "customer_id": "c06",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-12-11",
+    "bill": 2668,
+    "saved": 1334
+  },
+  {
+    "id": "r178",
+    "customer_id": "c15",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-12-12",
+    "bill": 4445,
+    "saved": 2222
+  },
+  {
+    "id": "r202",
+    "customer_id": "c20",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-12-12",
+    "bill": 3484,
+    "saved": 1045
+  },
+  {
+    "id": "r207",
+    "customer_id": "c39",
+    "offer_id": "o45",
+    "merchant_id": "m09",
+    "date": "2026-12-12",
+    "bill": 1201,
+    "saved": 400
+  },
+  {
+    "id": "r277",
+    "customer_id": "c40",
+    "offer_id": "o35",
+    "merchant_id": "m07",
+    "date": "2026-12-12",
+    "bill": 1427,
+    "saved": 713
+  },
+  {
+    "id": "r017",
+    "customer_id": "c01",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-12-13",
+    "bill": 7441,
+    "saved": 1488
+  },
+  {
+    "id": "r171",
+    "customer_id": "c37",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-12-13",
+    "bill": 5294,
+    "saved": 2647
+  },
+  {
+    "id": "r172",
+    "customer_id": "c10",
+    "offer_id": "o19",
+    "merchant_id": "m19",
+    "date": "2026-12-13",
+    "bill": 4491,
+    "saved": 1122
+  },
+  {
+    "id": "r235",
+    "customer_id": "c39",
+    "offer_id": "o15",
+    "merchant_id": "m15",
+    "date": "2026-12-13",
+    "bill": 10938,
+    "saved": 2187
+  },
+  {
+    "id": "r267",
+    "customer_id": "c13",
+    "offer_id": "o29",
+    "merchant_id": "m07",
+    "date": "2026-12-13",
+    "bill": 2171,
+    "saved": 1085
+  },
+  {
+    "id": "r177",
+    "customer_id": "c32",
+    "offer_id": "o34",
+    "merchant_id": "m01",
+    "date": "2026-12-14",
+    "bill": 3734,
+    "saved": 1867
+  },
+  {
+    "id": "r183",
+    "customer_id": "c33",
+    "offer_id": "o36",
+    "merchant_id": "m13",
+    "date": "2026-12-14",
+    "bill": 2572,
+    "saved": 771
+  },
+  {
+    "id": "r205",
+    "customer_id": "c38",
+    "offer_id": "o44",
+    "merchant_id": "m03",
+    "date": "2026-12-14",
+    "bill": 5002,
+    "saved": 2501
+  },
+  {
+    "id": "r209",
+    "customer_id": "c06",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-12-14",
+    "bill": 5267,
+    "saved": 1316
+  },
+  {
+    "id": "r228",
+    "customer_id": "c12",
+    "offer_id": "o17",
+    "merchant_id": "m17",
+    "date": "2026-12-14",
+    "bill": 5370,
+    "saved": 805
+  },
+  {
+    "id": "r103",
+    "customer_id": "c03",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-12-15",
+    "bill": 2146,
+    "saved": 1073
+  },
+  {
+    "id": "r084",
+    "customer_id": "c29",
+    "offer_id": "o19",
+    "merchant_id": "m19",
+    "date": "2026-12-16",
+    "bill": 4336,
+    "saved": 1084
+  },
+  {
+    "id": "r141",
+    "customer_id": "c03",
+    "offer_id": "o31",
+    "merchant_id": "m04",
+    "date": "2026-12-16",
+    "bill": 1749,
+    "saved": 874
+  },
+  {
+    "id": "r242",
+    "customer_id": "c25",
+    "offer_id": "o09",
+    "merchant_id": "m09",
+    "date": "2026-12-16",
+    "bill": 1319,
+    "saved": 659
+  },
+  {
+    "id": "r285",
+    "customer_id": "c18",
+    "offer_id": "o24",
+    "merchant_id": "m12",
+    "date": "2026-12-16",
+    "bill": 7057,
+    "saved": 2117
+  },
+  {
+    "id": "r186",
+    "customer_id": "c27",
+    "offer_id": "o26",
+    "merchant_id": "m08",
+    "date": "2026-12-17",
+    "bill": 1427,
+    "saved": 713
+  },
+  {
+    "id": "r076",
+    "customer_id": "c07",
+    "offer_id": "o41",
+    "merchant_id": "m19",
+    "date": "2026-12-18",
+    "bill": 6113,
+    "saved": 1528
+  },
+  {
+    "id": "r066",
+    "customer_id": "c22",
+    "offer_id": "o49",
+    "merchant_id": "m03",
+    "date": "2026-12-19",
+    "bill": 6183,
+    "saved": 3091
+  }
+]

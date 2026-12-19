@@ -1,0 +1,522 @@
+[
+  {
+    "id": "c01",
+    "name": "Ayesha Khan",
+    "tier": "gold",
+    "city": "Lahore",
+    "area": "DHA",
+    "interests": [
+      "sushi",
+      "coffee",
+      "desserts"
+    ],
+    "points": 780
+  },
+  {
+    "id": "c02",
+    "name": "Ali Chaudhry",
+    "tier": "classic",
+    "city": "Karachi",
+    "area": "DHA",
+    "interests": [
+      "yoga",
+      "bbq",
+      "haircut"
+    ],
+    "points": 1990
+  },
+  {
+    "id": "c03",
+    "name": "Omar Abbasi",
+    "tier": "gold",
+    "city": "Islamabad",
+    "area": "F-10",
+    "interests": [
+      "sushi",
+      "fast food",
+      "skincare"
+    ],
+    "points": 60
+  },
+  {
+    "id": "c04",
+    "name": "Sana Siddiqui",
+    "tier": "platinum",
+    "city": "Lahore",
+    "area": "Gulberg",
+    "interests": [
+      "desserts",
+      "sushi",
+      "bbq"
+    ],
+    "points": 970
+  },
+  {
+    "id": "c05",
+    "name": "Saad Sheikh",
+    "tier": "classic",
+    "city": "Lahore",
+    "area": "Model Town",
+    "interests": [
+      "haircut",
+      "desserts",
+      "coffee"
+    ],
+    "points": 570
+  },
+  {
+    "id": "c06",
+    "name": "Hira Siddiqui",
+    "tier": "classic",
+    "city": "Lahore",
+    "area": "DHA",
+    "interests": [
+      "fast food",
+      "desserts",
+      "haircut"
+    ],
+    "points": 1640
+  },
+  {
+    "id": "c07",
+    "name": "Iqra Mirza",
+    "tier": "classic",
+    "city": "Islamabad",
+    "area": "F-7",
+    "interests": [
+      "bbq",
+      "desserts",
+      "sushi"
+    ],
+    "points": 1480
+  },
+  {
+    "id": "c08",
+    "name": "Ali Malik",
+    "tier": "gold",
+    "city": "Karachi",
+    "area": "Gulshan",
+    "interests": [
+      "family dinners",
+      "haircut",
+      "skincare"
+    ],
+    "points": 1550
+  },
+  {
+    "id": "c09",
+    "name": "Hamza Siddiqui",
+    "tier": "platinum",
+    "city": "Islamabad",
+    "area": "F-10",
+    "interests": [
+      "desserts",
+      "biryani",
+      "skincare"
+    ],
+    "points": 0
+  },
+  {
+    "id": "c10",
+    "name": "Fahad Sheikh",
+    "tier": "classic",
+    "city": "Islamabad",
+    "area": "F-7",
+    "interests": [
+      "yoga",
+      "haircut",
+      "gym"
+    ],
+    "points": 800
+  },
+  {
+    "id": "c11",
+    "name": "Hamza Qureshi",
+    "tier": "gold",
+    "city": "Islamabad",
+    "area": "E-11",
+    "interests": [
+      "haircut",
+      "skincare",
+      "desserts"
+    ],
+    "points": 1410
+  },
+  {
+    "id": "c12",
+    "name": "Hira Siddiqui",
+    "tier": "gold",
+    "city": "Lahore",
+    "area": "Model Town",
+    "interests": [
+      "yoga",
+      "family dinners",
+      "sushi"
+    ],
+    "points": 1570
+  },
+  {
+    "id": "c13",
+    "name": "Ahmed Siddiqui",
+    "tier": "gold",
+    "city": "Islamabad",
+    "area": "F-7",
+    "interests": [
+      "desserts",
+      "fast food",
+      "coffee"
+    ],
+    "points": 1100
+  },
+  {
+    "id": "c14",
+    "name": "Danish Chaudhry",
+    "tier": "classic",
+    "city": "Islamabad",
+    "area": "E-11",
+    "interests": [
+      "yoga",
+      "coffee",
+      "shoes"
+    ],
+    "points": 1210
+  },
+  {
+    "id": "c15",
+    "name": "Usman Malik",
+    "tier": "classic",
+    "city": "Islamabad",
+    "area": "Blue Area",
+    "interests": [
+      "bbq",
+      "coffee",
+      "yoga"
+    ],
+    "points": 790
+  },
+  {
+    "id": "c16",
+    "name": "Hira Butt",
+    "tier": "classic",
+    "city": "Lahore",
+    "area": "Gulberg",
+    "interests": [
+      "fashion",
+      "gym",
+      "bbq"
+    ],
+    "points": 1160
+  },
+  {
+    "id": "c17",
+    "name": "Areeba Sheikh",
+    "tier": "gold",
+    "city": "Karachi",
+    "area": "PECHS",
+    "interests": [
+      "fashion",
+      "skincare",
+      "coffee"
+    ],
+    "points": 370
+  },
+  {
+    "id": "c18",
+    "name": "Ayesha Malik",
+    "tier": "gold",
+    "city": "Islamabad",
+    "area": "F-10",
+    "interests": [
+      "sushi",
+      "family dinners",
+      "shoes"
+    ],
+    "points": 1180
+  },
+  {
+    "id": "c19",
+    "name": "Fahad Sheikh",
+    "tier": "platinum",
+    "city": "Lahore",
+    "area": "DHA",
+    "interests": [
+      "fashion",
+      "sushi",
+      "fast food"
+    ],
+    "points": 1700
+  },
+  {
+    "id": "c20",
+    "name": "Fahad Abbasi",
+    "tier": "classic",
+    "city": "Islamabad",
+    "area": "E-11",
+    "interests": [
+      "gym",
+      "family dinners",
+      "shoes"
+    ],
+    "points": 1090
+  },
+  {
+    "id": "c21",
+    "name": "Maryam Butt",
+    "tier": "gold",
+    "city": "Islamabad",
+    "area": "E-11",
+    "interests": [
+      "fashion",
+      "desserts",
+      "coffee"
+    ],
+    "points": 1630
+  },
+  {
+    "id": "c22",
+    "name": "Noor Raza",
+    "tier": "gold",
+    "city": "Karachi",
+    "area": "Gulshan",
+    "interests": [
+      "fashion",
+      "bbq",
+      "desserts"
+    ],
+    "points": 600
+  },
+  {
+    "id": "c23",
+    "name": "Sana Chaudhry",
+    "tier": "platinum",
+    "city": "Karachi",
+    "area": "Clifton",
+    "interests": [
+      "sushi",
+      "fast food",
+      "coffee"
+    ],
+    "points": 980
+  },
+  {
+    "id": "c24",
+    "name": "Zainab Sheikh",
+    "tier": "classic",
+    "city": "Islamabad",
+    "area": "E-11",
+    "interests": [
+      "haircut",
+      "shoes",
+      "fashion"
+    ],
+    "points": 1060
+  },
+  {
+    "id": "c25",
+    "name": "Hira Siddiqui",
+    "tier": "classic",
+    "city": "Lahore",
+    "area": "DHA",
+    "interests": [
+      "fast food",
+      "gym",
+      "skincare"
+    ],
+    "points": 1220
+  },
+  {
+    "id": "c26",
+    "name": "Hassan Qureshi",
+    "tier": "gold",
+    "city": "Lahore",
+    "area": "Model Town",
+    "interests": [
+      "shoes",
+      "family dinners",
+      "fast food"
+    ],
+    "points": 1540
+  },
+  {
+    "id": "c27",
+    "name": "Saad Sheikh",
+    "tier": "classic",
+    "city": "Lahore",
+    "area": "Model Town",
+    "interests": [
+      "biryani",
+      "skincare",
+      "haircut"
+    ],
+    "points": 1710
+  },
+  {
+    "id": "c28",
+    "name": "Iqra Butt",
+    "tier": "platinum",
+    "city": "Islamabad",
+    "area": "F-10",
+    "interests": [
+      "gym",
+      "shoes",
+      "biryani"
+    ],
+    "points": 1000
+  },
+  {
+    "id": "c29",
+    "name": "Areeba Khan",
+    "tier": "classic",
+    "city": "Islamabad",
+    "area": "E-11",
+    "interests": [
+      "sushi",
+      "fashion",
+      "fast food"
+    ],
+    "points": 120
+  },
+  {
+    "id": "c30",
+    "name": "Iqra Chaudhry",
+    "tier": "classic",
+    "city": "Karachi",
+    "area": "Gulshan",
+    "interests": [
+      "haircut",
+      "skincare",
+      "desserts"
+    ],
+    "points": 1920
+  },
+  {
+    "id": "c31",
+    "name": "Mahnoor Malik",
+    "tier": "classic",
+    "city": "Karachi",
+    "area": "Clifton",
+    "interests": [
+      "haircut",
+      "coffee",
+      "yoga"
+    ],
+    "points": 170
+  },
+  {
+    "id": "c32",
+    "name": "Ali Khan",
+    "tier": "platinum",
+    "city": "Islamabad",
+    "area": "F-10",
+    "interests": [
+      "biryani",
+      "gym",
+      "sushi"
+    ],
+    "points": 610
+  },
+  {
+    "id": "c33",
+    "name": "Saad Malik",
+    "tier": "gold",
+    "city": "Lahore",
+    "area": "Gulberg",
+    "interests": [
+      "fashion",
+      "family dinners",
+      "desserts"
+    ],
+    "points": 1960
+  },
+  {
+    "id": "c34",
+    "name": "Usman Abbasi",
+    "tier": "gold",
+    "city": "Karachi",
+    "area": "Clifton",
+    "interests": [
+      "fast food",
+      "sushi",
+      "desserts"
+    ],
+    "points": 270
+  },
+  {
+    "id": "c35",
+    "name": "Ayesha Qureshi",
+    "tier": "gold",
+    "city": "Islamabad",
+    "area": "E-11",
+    "interests": [
+      "skincare",
+      "family dinners",
+      "coffee"
+    ],
+    "points": 190
+  },
+  {
+    "id": "c36",
+    "name": "Bilal Malik",
+    "tier": "gold",
+    "city": "Islamabad",
+    "area": "Blue Area",
+    "interests": [
+      "yoga",
+      "gym",
+      "bbq"
+    ],
+    "points": 1440
+  },
+  {
+    "id": "c37",
+    "name": "Hassan Mirza",
+    "tier": "classic",
+    "city": "Lahore",
+    "area": "Johar Town",
+    "interests": [
+      "bbq",
+      "shoes",
+      "yoga"
+    ],
+    "points": 870
+  },
+  {
+    "id": "c38",
+    "name": "Omar Raza",
+    "tier": "classic",
+    "city": "Lahore",
+    "area": "Johar Town",
+    "interests": [
+      "yoga",
+      "fashion",
+      "sushi"
+    ],
+    "points": 1110
+  },
+  {
+    "id": "c39",
+    "name": "Noor Qureshi",
+    "tier": "gold",
+    "city": "Lahore",
+    "area": "Model Town",
+    "interests": [
+      "fashion",
+      "skincare",
+      "gym"
+    ],
+    "points": 680
+  },
+  {
+    "id": "c40",
+    "name": "Bilal Malik",
+    "tier": "classic",
+    "city": "Karachi",
+    "area": "PECHS",
+    "interests": [
+      "coffee",
+      "fashion",
+      "gym"
+    ],
+    "points": 1560
+  }
+]
